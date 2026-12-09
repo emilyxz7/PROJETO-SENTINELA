@@ -9,10 +9,7 @@
     <title>Sistema de Gestão em Saúde | Sentinela</title>
 
     <style>
-
-        /* =================================================
-           CONFIGURAÇÕES GERAIS
-        ================================================= */
+        /* CONFIGURAÇÕES GERAIS */
 
         * {
             margin: 0;
@@ -39,21 +36,15 @@
             color: var(--texto);
         }
 
-
-        /* =================================================
-           CABEÇALHO
-        ================================================= */
+        /* CABEÇALHO */
 
         header {
             min-height: 82px;
             background: white;
-
             display: flex;
             align-items: center;
             justify-content: space-between;
-
             padding: 0 5%;
-
             box-shadow: 0 2px 15px rgba(15,35,70,.06);
         }
 
@@ -82,50 +73,36 @@
             letter-spacing: 1px;
         }
 
-
-        /* =================================================
-           CONTEÚDO PRINCIPAL
-        ================================================= */
+        /* CONTEÚDO PRINCIPAL */
 
         main {
-            min-height: calc(100vh - 82px);
-
+            min-height: calc(100vh - 112px);
             display: flex;
             align-items: center;
             justify-content: center;
-
             padding: 45px 6%;
         }
 
         .conteudo {
             width: 100%;
             max-width: 1120px;
-
             display: grid;
             grid-template-columns: 1.1fr .9fr;
-
             align-items: center;
             gap: 75px;
         }
 
-
-        /* =================================================
-           APRESENTAÇÃO
-        ================================================= */
+        /* APRESENTAÇÃO */
 
         .etiqueta {
             display: inline-block;
-
             background: #E0EDFF;
             color: var(--azul);
-
             padding: 9px 14px;
             border-radius: 30px;
-
             font-size: 10px;
             font-weight: 800;
             letter-spacing: 1px;
-
             margin-bottom: 23px;
         }
 
@@ -152,7 +129,6 @@
             display: flex;
             align-items: center;
             gap: 10px;
-
             color: var(--cinza);
             font-size: 12px;
         }
@@ -162,38 +138,26 @@
             font-size: 17px;
         }
 
-
-        /* =================================================
-           PAINEL DE LOGIN
-        ================================================= */
+        /* PAINEL DE LOGIN */
 
         .login-card {
             position: relative;
-
             width: 100%;
             padding: 35px;
-
             background: white;
-
             border: 1px solid #E6EDF6;
             border-radius: 20px;
-
-            box-shadow:
-                0 20px 50px rgba(16,42,86,.10);
-
+            box-shadow: 0 20px 50px rgba(16,42,86,.10);
             overflow: hidden;
         }
 
         .login-card::before {
             content: "";
-
             position: absolute;
             top: 0;
             left: 0;
-
             width: 100%;
             height: 5px;
-
             background: linear-gradient(
                 90deg,
                 #102A56,
@@ -217,10 +181,7 @@
             font-size: 13px;
         }
 
-
-        /* =================================================
-           CAMPOS
-        ================================================= */
+        /* CAMPOS */
 
         .campo {
             display: flex;
@@ -235,22 +196,16 @@
             margin-bottom: 9px;
         }
 
-        input,
-        select {
+        input {
             width: 100%;
             height: 52px;
-
             padding: 0 14px;
-
             background: #FFFFFF;
-
             border: 1px solid var(--borda);
             border-radius: 9px;
-
             color: var(--texto);
             font-family: inherit;
             font-size: 14px;
-
             outline: none;
             transition: .2s;
         }
@@ -259,49 +214,30 @@
             color: #94A3B8;
         }
 
-        input:focus,
-        select:focus {
+        input:focus {
             border-color: var(--azul);
-
-            box-shadow:
-                0 0 0 4px rgba(59,130,246,.12);
+            box-shadow: 0 0 0 4px rgba(59,130,246,.12);
         }
 
-        select {
-            cursor: pointer;
-        }
-
-
-        /* =================================================
-           BOTÃO ENTRAR
-        ================================================= */
+        /* BOTÃO ENTRAR */
 
         #btnEntrar {
             width: 100%;
             height: 53px;
-
             margin-top: 5px;
-
             border: none;
             border-radius: 9px;
-
             background: linear-gradient(
                 135deg,
                 #3B82F6,
                 #155EEF
             );
-
             color: white;
-
             font-size: 15px;
             font-weight: 800;
-
             cursor: pointer;
-
             transition: .2s;
-
-            box-shadow:
-                0 6px 16px rgba(21,94,239,.20);
+            box-shadow: 0 6px 16px rgba(21,94,239,.20);
         }
 
         #btnEntrar:hover {
@@ -310,7 +246,6 @@
                 #2563EB,
                 #1049C7
             );
-
             transform: translateY(-2px);
         }
 
@@ -320,29 +255,16 @@
             transform: none;
         }
 
-
-        /* =================================================
-           MENSAGENS
-        ================================================= */
+        /* MENSAGENS */
 
         #mensagem {
             display: none;
-
             width: 100%;
             margin-top: 17px;
             padding: 13px;
-
             border-radius: 9px;
-
             font-size: 13px;
             line-height: 1.5;
-        }
-
-        #mensagem.sucesso {
-            display: block;
-            background: #EAF8EF;
-            color: #17683D;
-            border: 1px solid #CBEBD6;
         }
 
         #mensagem.erro {
@@ -352,100 +274,28 @@
             border: 1px solid #FFD0CC;
         }
 
+        #mensagem.sucesso {
+            display: block;
+            background: #EAF8EF;
+            color: #17683D;
+            border: 1px solid #CBEBD6;
+        }
 
-        /* =================================================
-           RODAPÉ DO LOGIN
-        ================================================= */
+        /* RODAPÉ DO LOGIN */
 
         .login-footer {
             display: flex;
             align-items: center;
             justify-content: center;
-
             gap: 7px;
-
             margin-top: 23px;
             padding-top: 18px;
-
             border-top: 1px solid #E8EEF6;
-
             color: #94A3B8;
             font-size: 11px;
         }
 
-
-        /* =================================================
-           ILUSTRAÇÃO
-        ================================================= */
-
-        .ilustracao {
-            position: relative;
-
-            height: 300px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            border-radius: 24px;
-
-            background: linear-gradient(
-                135deg,
-                #102A56,
-                #155EEF,
-                #38A9E8
-            );
-
-            box-shadow:
-                0 20px 40px rgba(21,94,239,.18);
-        }
-
-        .simbolo {
-            width: 125px;
-            height: 125px;
-
-            display: grid;
-            place-items: center;
-
-            background: white;
-
-            border-radius: 25px;
-
-            color: var(--azul);
-            font-size: 90px;
-            font-weight: bold;
-
-            box-shadow:
-                0 12px 30px rgba(0,0,0,.12);
-        }
-
-        .mensagem {
-            position: absolute;
-
-            bottom: 20px;
-            left: 20px;
-            right: 20px;
-
-            padding: 16px;
-
-            background: white;
-            border-radius: 12px;
-
-            color: var(--azul-escuro);
-            font-size: 13px;
-        }
-
-        .mensagem p {
-            margin-top: 5px;
-            color: var(--cinza);
-            font-size: 11px;
-            line-height: 1.5;
-        }
-
-
-        /* =================================================
-           RODAPÉ DA PÁGINA
-        ================================================= */
+        /* RODAPÉ DA PÁGINA */
 
         .rodape {
             text-align: center;
@@ -454,13 +304,9 @@
             font-size: 11px;
         }
 
-
-        /* =================================================
-           RESPONSIVIDADE
-        ================================================= */
+        /* RESPONSIVIDADE */
 
         @media (max-width: 850px) {
-
             .conteudo {
                 grid-template-columns: 1fr;
                 gap: 35px;
@@ -470,16 +316,9 @@
             .apresentacao h1 {
                 font-size: 36px;
             }
-
-            .ilustracao {
-                height: 250px;
-            }
-
         }
 
-
         @media (max-width: 500px) {
-
             header {
                 min-height: 72px;
                 padding: 0 5%;
@@ -517,31 +356,15 @@
             .login-titulo h2 {
                 font-size: 21px;
             }
-
-            .ilustracao {
-                height: 220px;
-            }
-
-            .simbolo {
-                width: 100px;
-                height: 100px;
-                font-size: 75px;
-            }
-
         }
-
     </style>
-
 </head>
 
 <body>
 
-    <!-- =================================================
-         CABEÇALHO
-    ================================================= -->
+    <!-- CABEÇALHO -->
 
     <header>
-
         <div class="logo">
 
             <img
@@ -550,26 +373,19 @@
             >
 
             <div>
-
                 <h2>Sistema de Gestão em Saúde</h2>
-
                 <small>PROJETO SENTINELA</small>
-
             </div>
 
         </div>
-
     </header>
 
 
-    <!-- =================================================
-         CONTEÚDO
-    ================================================= -->
+    <!-- CONTEÚDO PRINCIPAL -->
 
     <main>
 
         <section class="conteudo">
-
 
             <!-- APRESENTAÇÃO -->
 
@@ -585,19 +401,14 @@
                 </h1>
 
                 <p class="descricao">
-
                     Uma plataforma integrada para organizar o
                     atendimento, acompanhar a triagem, gerenciar
                     consultas e facilitar o cuidado com cada paciente.
-
                 </p>
 
                 <div class="informacao">
-
                     <span>✓</span>
-
                     Sistema de acesso restrito aos profissionais.
-
                 </div>
 
             </div>
@@ -620,7 +431,6 @@
 
                 <form id="loginForm">
 
-
                     <!-- USUÁRIO -->
 
                     <div class="campo">
@@ -629,29 +439,16 @@
                             Usuário
                         </label>
 
-                        <select
+                        <input
+                            type="text"
                             id="usuario"
                             name="usuario"
+                            placeholder="Digite seu usuário"
+                            autocomplete="username"
+                            autocapitalize="none"
+                            spellcheck="false"
                             required
                         >
-
-                            <option value="" disabled selected>
-                                Selecione o usuário
-                            </option>
-
-                            <option value="atendimento">
-                                Atendimento
-                            </option>
-
-                            <option value="triagem">
-                                Triagem
-                            </option>
-
-                            <option value="medico">
-                                Médico
-                            </option>
-
-                        </select>
 
                     </div>
 
@@ -665,8 +462,9 @@
                         </label>
 
                         <input
-                            id="senha"
                             type="password"
+                            id="senha"
+                            name="senha"
                             placeholder="Digite sua senha"
                             autocomplete="current-password"
                             required
@@ -675,32 +473,30 @@
                     </div>
 
 
-                    <!-- ENTRAR -->
+                    <!-- BOTÃO -->
 
                     <button
                         type="submit"
                         id="btnEntrar"
                     >
-
                         Entrar
-
                     </button>
-
 
                 </form>
 
 
                 <!-- MENSAGEM -->
 
-                <div id="mensagem"></div>
+                <div
+                    id="mensagem"
+                    role="alert"
+                    aria-live="polite"
+                ></div>
 
 
                 <div class="login-footer">
-
                     <span>🔒</span>
-
                     Acesso seguro ao sistema hospitalar
-
                 </div>
 
             </section>
@@ -710,188 +506,159 @@
     </main>
 
 
-    <!-- =================================================
-         RODAPÉ
-    ================================================= -->
+    <!-- RODAPÉ -->
 
     <footer class="rodape">
-
         Sistema de Gestão em Saúde — Projeto Sentinela
-
     </footer>
 
 
-    <!-- =================================================
-         JAVASCRIPT — LOGIN
-    ================================================= -->
+    <!-- JAVASCRIPT — LOGIN -->
 
     <script>
 
-        const formulario =
-            document.getElementById("loginForm");
-
-        const usuarioInput =
-            document.getElementById("usuario");
-
-        const senhaInput =
-            document.getElementById("senha");
-
-        const mensagem =
-            document.getElementById("mensagem");
-
-        const botao =
-            document.getElementById("btnEntrar");
+        const formulario = document.getElementById("loginForm");
+        const usuarioInput = document.getElementById("usuario");
+        const senhaInput = document.getElementById("senha");
+        const mensagem = document.getElementById("mensagem");
+        const botao = document.getElementById("btnEntrar");
 
 
-        /* =================================================
-           ENVIO DO FORMULÁRIO
-        ================================================= */
+        /* EXIBIR MENSAGEM */
 
-        formulario.addEventListener(
-            "submit",
-            function(event) {
+        function mostrarMensagem(texto, tipo) {
 
-                event.preventDefault();
+            mensagem.textContent = texto;
+            mensagem.className = tipo;
 
-                login();
-
-            }
-        );
+        }
 
 
-        /* =================================================
-           FUNÇÃO DE LOGIN
-        ================================================= */
+        /* ENVIO DO FORMULÁRIO */
+
+        formulario.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            await login();
+
+        });
+
+
+        /* FUNÇÃO DE LOGIN */
 
         async function login() {
 
-            const usuario =
-                usuarioInput.value.trim();
-
-            const senha =
-                senhaInput.value.trim();
-
+            const usuario = usuarioInput.value.trim();
+            const senha = senhaInput.value;
 
             mensagem.textContent = "";
             mensagem.className = "";
 
 
-            /* VALIDAÇÃO */
+            /* VALIDAR USUÁRIO */
 
             if (!usuario) {
 
-                mensagem.textContent =
-                    "Selecione um usuário.";
-
-                mensagem.className = "erro";
+                mostrarMensagem(
+                    "Digite seu usuário.",
+                    "erro"
+                );
 
                 usuarioInput.focus();
-
                 return;
 
             }
 
 
-            if (!senha) {
+            /* VALIDAR SENHA */
 
-                mensagem.textContent =
-                    "Informe sua senha.";
+            if (!senha.trim()) {
 
-                mensagem.className = "erro";
+                mostrarMensagem(
+                    "Informe sua senha.",
+                    "erro"
+                );
 
                 senhaInput.focus();
-
                 return;
 
             }
 
 
-            /* ESTADO DO BOTÃO */
+            /* DESABILITAR BOTÃO */
 
             botao.disabled = true;
-
-            botao.textContent =
-                "Entrando...";
+            botao.textContent = "Entrando...";
 
 
             try {
 
-
-                /* ENVIO AO SERVIDOR */
+                /* ENVIAR DADOS AO SERVIDOR */
 
                 const response = await fetch("/login", {
 
                     method: "POST",
 
                     headers: {
-
                         "Content-Type": "application/json"
-
                     },
 
                     body: JSON.stringify({
-
                         usuario: usuario,
-
                         senha: senha
-
                     })
 
                 });
 
 
-                const data =
-                    await response.json();
+                /* LER RESPOSTA */
 
+                let data;
 
-                /* VERIFICAÇÃO DE ERRO */
+                try {
 
-                if (!response.ok) {
+                    data = await response.json();
+
+                } catch {
 
                     throw new Error(
-
-                        data.erro ||
-                        "Usuário ou senha inválidos."
-
+                        "O servidor retornou uma resposta inválida."
                     );
 
                 }
 
 
-                /* TIPO DE USUÁRIO */
+                /* VERIFICAR ERRO */
 
-                const tipo =
-                    data.usuario &&
-                    data.usuario.tipo;
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.erro ||
+                        data.mensagem ||
+                        "Usuário ou senha inválidos."
+                    );
+
+                }
+
+
+                /* IDENTIFICAR TIPO DE USUÁRIO */
+
+                const tipo = data.usuario?.tipo;
 
 
                 /* REDIRECIONAMENTO */
 
-                if (tipo === "triagem") {
-
-                    window.location.href =
-                        "triagem.html";
-
-                    return;
-
-                }
+                const paginas = {
+                    atendimento: "atendimento.html",
+                    triagem: "triagem.html",
+                    medico: "medico.html"
+                };
 
 
-                if (tipo === "medico") {
+                if (tipo && paginas[tipo]) {
 
-                    window.location.href =
-                        "medico.html";
-
-                    return;
-
-                }
-
-
-                if (tipo === "atendimento") {
-
-                    window.location.href =
-                        "atendimento.html";
-
+                    window.location.href = paginas[tipo];
                     return;
 
                 }
@@ -899,54 +666,31 @@
 
                 /* TIPO NÃO RECONHECIDO */
 
-                mensagem.textContent =
-                    "Tipo de usuário não reconhecido.";
-
-                mensagem.className = "erro";
+                mostrarMensagem(
+                    "Tipo de usuário não reconhecido.",
+                    "erro"
+                );
 
 
             } catch (error) {
 
-                console.error(error);
+                console.error("Erro no login:", error);
 
-                mensagem.textContent =
+                mostrarMensagem(
                     error.message ||
-                    "Não foi possível realizar o login.";
-
-                mensagem.className = "erro";
+                    "Não foi possível realizar o login.",
+                    "erro"
+                );
 
 
             } finally {
 
                 botao.disabled = false;
-
-                botao.textContent =
-                    "Entrar";
+                botao.textContent = "Entrar";
 
             }
 
         }
-
-
-        /* =================================================
-           NAVEGAÇÃO PELO TECLADO
-        ================================================= */
-
-        senhaInput.addEventListener(
-            "keydown",
-            function(event) {
-
-                if (event.key === "Enter") {
-
-                    event.preventDefault();
-
-                    formulario.requestSubmit();
-
-                }
-
-            }
-        );
-
 
     </script>
 
