@@ -4,131 +4,434 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Triagem | Sistema Sentinela</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>Triagem | Sentinela</title>
 
     <style>
-        /* =====================================================
-           MODAL DA TV
-        ===================================================== */
-        .tv-modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            background: rgba(25, 5, 5, 0.88);
-            justify-content: center;
-            align-items: center;
-            padding: 16px;
+        :root {
+            --primary: #176b68;
+            --primary-dark: #10504e;
+            --background: #f3f6f5;
+            --surface: #ffffff;
+            --text: #203331;
+            --muted: #71817e;
+            --border: #dce6e3;
+            --success: #25845b;
+            --danger: #c34444;
         }
 
-        .tv-modal.ativo {
-            display: flex;
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
         }
 
-        .tv-modal-conteudo {
-            width: 96vw;
-            height: 94vh;
-            background: #fff;
-            border-radius: 16px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 15px 50px rgba(0, 0, 0, .4);
+        body {
+            min-height: 100vh;
+            background: var(--background);
+            color: var(--text);
         }
 
-        .tv-modal-topo {
-            min-height: 48px;
-            background: #680E0E;
-            color: white;
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 22px 5%;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .brand-mark {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            background: var(--primary);
+            color: white;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .brand h1 {
+            font-size: 21px;
+            letter-spacing: -0.5px;
+        }
+
+        .brand p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        main {
+            width: min(1250px, 92%);
+            margin: 35px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h2 {
+            font-size: 29px;
+            margin-bottom: 7px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.9fr);
+            gap: 22px;
+            align-items: start;
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 25px;
+            box-shadow: 0 5px 18px rgba(27, 65, 59, 0.035);
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             gap: 12px;
-            padding: 8px 18px;
+            margin-bottom: 22px;
         }
 
-        .tv-modal-topo strong {
-            font-size: 15px;
+        .panel-heading h3 {
+            font-size: 18px;
         }
 
-        .tv-modal-topo button {
-            background: white;
-            color: #680E0E;
-            border: none;
-            border-radius: 7px;
-            padding: 8px 14px;
-            cursor: pointer;
-            font-weight: bold;
+        .panel-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 5px;
         }
 
-        .tv-modal-topo button:hover {
-            background: #f2e5e5;
+        .section-label {
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin: 25px 0 15px;
         }
 
-        .tv-modal iframe {
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 650;
+        }
+
+        input, textarea {
             width: 100%;
-            flex: 1;
-            min-height: 0;
-            border: none;
-            background: #f5f6f8;
+            border: 1px solid var(--border);
+            background: #fbfdfc;
+            color: var(--text);
+            border-radius: 9px;
+            padding: 13px 14px;
+            font-size: 14px;
+            outline: none;
+            transition: border 0.2s, box-shadow 0.2s;
         }
 
-        /* =====================================================
-           BOTÃO DE CHAMADA NA TV
-        ===================================================== */
-        .btn-chamar-tv {
-            background: #680E0E;
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            padding: 12px 18px;
-            font-weight: bold;
+        input:focus, textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(23, 107, 104, 0.1);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #a2aeab;
+        }
+
+        .helper {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .patient-match {
+            display: none;
+            border-radius: 9px;
+            padding: 11px 13px;
+            font-size: 12px;
+            margin-top: 13px;
+            line-height: 1.5;
+        }
+
+        .patient-match.valid {
+            display: block;
+            background: #eaf6ef;
+            color: #216b45;
+        }
+
+        .patient-match.invalid {
+            display: block;
+            background: #fff0ef;
+            color: #a33b36;
+        }
+
+        .button {
+            border: 0;
+            border-radius: 9px;
+            padding: 12px 17px;
             cursor: pointer;
-            transition: background .2s, transform .2s;
+            font-weight: 700;
+            font-size: 13px;
+            transition: 0.2s;
         }
 
-        .btn-chamar-tv:hover {
-            background: #861818;
+        .button:hover {
             transform: translateY(-1px);
         }
 
-        .btn-chamar-tv:disabled {
-            opacity: .5;
+        .button-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .button-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .button-outline {
+            background: white;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .button-light {
+            background: #edf4f2;
+            color: var(--primary);
+        }
+
+        .button:disabled {
+            opacity: 0.45;
             cursor: not-allowed;
             transform: none;
         }
 
-        .acoes-triagem {
-            margin-top: 20px;
+        .form-actions {
             display: flex;
             justify-content: flex-end;
-            align-items: center;
-            flex-wrap: wrap;
             gap: 10px;
+            margin-top: 25px;
+            flex-wrap: wrap;
         }
 
-        @media (max-width: 600px) {
-            .tv-modal {
-                padding: 5px;
+        .queue-panel {
+            position: sticky;
+            top: 20px;
+        }
+
+        .queue-count {
+            min-width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            display: grid;
+            place-items: center;
+            background: #e8f3f1;
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .queue-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 540px;
+            overflow-y: auto;
+        }
+
+        .queue-item {
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: #fbfdfc;
+        }
+
+        .queue-item strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .queue-item span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .empty-queue {
+            padding: 25px 12px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .message {
+            display: none;
+            padding: 13px 15px;
+            border-radius: 9px;
+            margin-top: 17px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .message.success {
+            display: block;
+            background: #eaf6ef;
+            color: #216b45;
+        }
+
+        .message.error {
+            display: block;
+            background: #fff0ef;
+            color: #a33b36;
+        }
+
+        .disclaimer {
+            margin-top: 20px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(10, 30, 28, 0.75);
+            padding: 25px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            width: min(1100px, 100%);
+            height: min(700px, 90vh);
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 13px 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-header strong {
+            font-size: 14px;
+        }
+
+        .modal iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        @media (max-width: 850px) {
+            .layout {
+                grid-template-columns: 1fr;
             }
 
-            .tv-modal-conteudo {
-                width: 100%;
-                height: 98vh;
-                border-radius: 10px;
+            .queue-panel {
+                position: static;
+            }
+        }
+
+        @media (max-width: 550px) {
+            header {
+                padding: 15px 4%;
+                align-items: flex-start;
             }
 
-            .tv-modal-topo {
-                padding: 8px;
+            .brand h1 {
+                font-size: 17px;
             }
 
-            .acoes-triagem {
+            .header-actions {
                 flex-direction: column;
-                align-items: stretch;
             }
 
-            .acoes-triagem button {
+            main {
+                margin: 25px auto;
+            }
+
+            .page-heading h2 {
+                font-size: 24px;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .form-actions button {
                 width: 100%;
             }
         }
@@ -137,763 +440,372 @@
 
 <body>
 
-<div class="container">
-
-    <!-- =====================================================
-         TOPO
-    ===================================================== -->
-    <div class="topo">
+<header>
+    <div class="brand">
+        <div class="brand-mark">S</div>
         <div>
-            <h2>🩺 Triagem Hospitalar</h2>
-            <p class="subtitulo">
-                Classificação e encaminhamento dos pacientes.
-            </p>
-        </div>
-
-        <div class="acoes">
-            <button
-                class="btn-tv"
-                type="button"
-                onclick="abrirTV()"
-            >
-                📺 Abrir TV
-            </button>
-
-            <a href="index.html" class="btn btn-secundario">
-                Sair
-            </a>
+            <h1>Sentinela</h1>
+            <p>Sistema de Gestão em Saúde</p>
         </div>
     </div>
 
-    <hr>
+    <div class="header-actions">
+        <button class="button button-light" onclick="abrirTV()">
+            Abrir painel da TV
+        </button>
+    </div>
+</header>
 
-    <!-- =====================================================
-         FILA DE PACIENTES
-    ===================================================== -->
-    <section class="fila-box">
-        <div class="fila-header">
-            <h3>Pacientes aguardando triagem</h3>
-
-            <button
-                class="btn-secundario"
-                id="btnAtualizar"
-                type="button"
-                onclick="carregarPacientes()"
-            >
-                🔄 Atualizar
-            </button>
-        </div>
-
-        <div id="fila">
-            <div class="carregando">
-                🔄 Carregando pacientes...
-            </div>
-        </div>
-    </section>
-
-    <hr>
-
-    <!-- =====================================================
-         NOVA TRIAGEM
-    ===================================================== -->
-    <h3>Nova triagem</h3>
-
-    <div
-        id="pacienteSelecionado"
-        class="paciente-selecionado"
-    >
-        Nenhum paciente selecionado.
+<main>
+    <div class="page-heading">
+        <h2>Registro de triagem</h2>
+        <p>Registre as informações do paciente e acompanhe a fila de atendimento.</p>
     </div>
 
-    <div class="form-triagem">
-        <div class="form-grid">
+    <div class="layout">
 
-            <div class="campo">
-                <label for="nome">Paciente</label>
-                <input
-                    id="nome"
-                    readonly
-                    placeholder="Selecione um paciente"
-                >
+        <section class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h3>Dados do atendimento</h3>
+                    <p>Preencha os campos manualmente</p>
+                </div>
             </div>
 
-            <div class="campo">
-                <label for="cpf">CPF</label>
-                <input
-                    id="cpf"
-                    readonly
-                    placeholder="CPF"
-                >
+            <form id="triagemForm" onsubmit="event.preventDefault(); salvarTriagem();">
+
+                <div class="section-label">Identificação do paciente</div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="nome">Nome completo</label>
+                        <input id="nome" type="text" placeholder="Digite o nome do paciente" autocomplete="off" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="cpf">CPF</label>
+                        <input id="cpf" type="text" placeholder="Digite o CPF cadastrado" autocomplete="off" required>
+                        <span class="helper">O CPF será usado para localizar o cadastro na fila.</span>
+                    </div>
+                </div>
+
+                <div id="patientMatch" class="patient-match"></div>
+
+                <div class="section-label">Informações da triagem</div>
+
+                <div class="form-grid">
+                    <div class="field full">
+                        <label for="sintoma">Sintoma principal</label>
+                        <input id="sintoma" type="text" placeholder="Descreva o sintoma apresentado" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="temperatura">Temperatura (°C)</label>
+                        <input id="temperatura" type="number" min="1" max="50" step="0.1" placeholder="Ex.: 36.5" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="alergia">Alergias</label>
+                        <input id="alergia" type="text" placeholder="Digite a alergia ou Não" required>
+                    </div>
+
+                    <div class="field full">
+                        <label for="observacao">Observações adicionais</label>
+                        <textarea id="observacao" placeholder="Registre informações complementares..."></textarea>
+                    </div>
+                </div>
+
+                <div id="mensagem" class="message"></div>
+
+                <div class="form-actions">
+                    <button type="button" class="button button-outline" id="btnChamarTV" onclick="chamarPacienteNaTV()" disabled>
+                        Chamar na TV
+                    </button>
+
+                    <button type="submit" class="button button-primary" id="btnSalvar">
+                        Registrar triagem
+                    </button>
+                </div>
+
+                <p class="disclaimer">
+                    Este sistema é um projeto demonstrativo. A avaliação e a classificação clínica devem ser realizadas e validadas por profissionais habilitados.
+                </p>
+            </form>
+        </section>
+
+        <aside class="panel queue-panel">
+            <div class="panel-heading">
+                <div>
+                    <h3>Aguardando triagem</h3>
+                    <p>Pacientes cadastrados na fila</p>
+                </div>
+                <div class="queue-count" id="waitingCount">0</div>
             </div>
 
-            <div class="campo">
-                <label for="sintoma">Sintoma principal</label>
-                <select id="sintoma">
-                    <option value="">Selecione</option>
-                    <option value="dor">Dor</option>
-                    <option value="febre">Febre</option>
-                    <option value="vomito">Vômito</option>
-                    <option value="diarreia">Diarreia</option>
-                    <option value="falta_ar_moderada">Falta de ar moderada</option>
-                    <option value="falta_ar_grave">Falta de ar grave</option>
-                    <option value="infarto">Suspeita de infarto</option>
-                    <option value="avc">Suspeita de AVC</option>
-                    <option value="convulsao">Convulsão</option>
-                    <option value="hemorragia">Hemorragia</option>
-                    <option value="outro">Outro</option>
-                </select>
+            <div class="queue-list" id="waitingList">
+                <div class="empty-queue">Carregando pacientes...</div>
             </div>
 
-            <div class="campo">
-                <label for="temperatura">Temperatura (°C)</label>
-                <input
-                    type="number"
-                    id="temperatura"
-                    step="0.1"
-                    min="1"
-                    max="50"
-                    placeholder="Ex.: 36.5"
-                >
-            </div>
-
-            <!-- ALERGIA -->
-            <div class="campo">
-                <label for="temAlergia">Possui alergia?</label>
-                <select
-                    id="temAlergia"
-                    onchange="mostrarCampoAlergia()"
-                >
-                    <option value="">Selecione</option>
-                    <option value="Não">Não</option>
-                    <option value="Sim">Sim</option>
-                </select>
-            </div>
-
-            <div
-                class="campo"
-                id="campoQualAlergia"
-                style="display: none;"
-            >
-                <label for="alergia">Qual alergia?</label>
-                <input
-                    type="text"
-                    id="alergia"
-                    placeholder="Informe qual é a alergia"
-                >
-            </div>
-
-            <div class="campo campo-full">
-                <label for="observacao">Observações</label>
-                <textarea
-                    id="observacao"
-                    placeholder="Informações importantes..."
-                ></textarea>
-            </div>
-
-        </div>
-
-        <div class="risco-preview">
-            A classificação demonstrativa será registrada pelo sistema.
-            A avaliação deve ser realizada e validada por profissional habilitado.
-        </div>
-
-        <!-- =================================================
-             BOTÕES DE AÇÃO
-        ================================================== -->
-        <div class="acoes-triagem">
-
-            <button
-                class="btn-chamar-tv"
-                id="btnChamarTV"
-                type="button"
-                onclick="chamarPacienteNaTV()"
-                disabled
-            >
-                📺 Chamar paciente na TV
+            <button class="button button-light" style="width:100%; margin-top:16px;" onclick="carregarFila()">
+                Atualizar fila
             </button>
+        </aside>
 
-            <button
-                class="btn-principal"
-                id="btnSalvar"
-                type="button"
-                onclick="salvarTriagem()"
-            >
-                🩺 Salvar triagem
-            </button>
-
-        </div>
-
-        <div id="mensagem"></div>
     </div>
-</div>
+</main>
 
-<!-- =====================================================
-     JANELA INTERNA DA TV
-===================================================== -->
-<div
-    id="tvModal"
-    class="tv-modal"
-    onclick="fecharTVFora(event)"
-    aria-hidden="true"
->
-    <div class="tv-modal-conteudo">
-
-        <div class="tv-modal-topo">
-            <strong>📺 Painel de chamadas — Sistema Sentinela</strong>
-
-            <button
-                type="button"
-                onclick="fecharTV()"
-                aria-label="Fechar painel da TV"
-            >
-                ✕ Fechar TV
-            </button>
+<div class="modal" id="tvModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <strong>Painel de chamadas — Sentinela</strong>
+            <button class="button button-outline" onclick="fecharTV()">Fechar</button>
         </div>
-
-        <iframe
-            id="tvFrame"
-            src="about:blank"
-            title="Painel de chamadas do Sistema Sentinela"
-        ></iframe>
-
+        <iframe id="tvFrame" src="tv.html" title="Painel de chamadas"></iframe>
     </div>
 </div>
 
 <script>
-// =========================================================
-// CONFIGURAÇÃO DA API
-// =========================================================
-const API_URL =
-    "https://projeto-sentinela-1-792p.onrender.com";
+    const API_URL = "https://projeto-sentinela-1-792p.onrender.com";
 
-// =========================================================
-// VARIÁVEIS
-// =========================================================
-let pacienteSelecionado = null;
-let carregandoFila = false;
+    let pacientesNaFila = [];
+    let pacienteEncontrado = null;
 
-// =========================================================
-// INICIALIZAÇÃO
-// =========================================================
-document.addEventListener("DOMContentLoaded", function () {
-    carregarPacientes();
-});
+    const nomeInput = document.getElementById("nome");
+    const cpfInput = document.getElementById("cpf");
+    const matchBox = document.getElementById("patientMatch");
+    const btnChamar = document.getElementById("btnChamarTV");
 
-// =========================================================
-// MOSTRAR OU ESCONDER CAMPO DE ALERGIA
-// =========================================================
-function mostrarCampoAlergia() {
-    const resposta =
-        document.getElementById("temAlergia").value;
-
-    const campo =
-        document.getElementById("campoQualAlergia");
-
-    const alergia =
-        document.getElementById("alergia");
-
-    if (resposta === "Sim") {
-        campo.style.display = "block";
-    } else {
-        campo.style.display = "none";
-        alergia.value = "";
-    }
-}
-
-// =========================================================
-// ABRIR TV DENTRO DO SISTEMA
-// =========================================================
-function abrirTV() {
-    const modal = document.getElementById("tvModal");
-    const frame = document.getElementById("tvFrame");
-
-    modal.classList.add("ativo");
-    modal.setAttribute("aria-hidden", "false");
-
-    if (!frame.dataset.carregado) {
-        frame.src = "tv.html";
-        frame.dataset.carregado = "true";
-    }
-}
-
-// =========================================================
-// FECHAR TV
-// =========================================================
-function fecharTV() {
-    const modal = document.getElementById("tvModal");
-
-    modal.classList.remove("ativo");
-    modal.setAttribute("aria-hidden", "true");
-}
-
-// =========================================================
-// FECHAR CLICANDO FORA DO PAINEL
-// =========================================================
-function fecharTVFora(event) {
-    if (event.target.id === "tvModal") {
-        fecharTV();
-    }
-}
-
-// =========================================================
-// FECHAR COM ESC
-// =========================================================
-document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") {
-        fecharTV();
-    }
-});
-// =========================================================
-// ENVIAR CHAMADA DO PACIENTE PARA A TV
-// =========================================================
-
-async function chamarPacienteNaTV() {
-
-    if (!pacienteSelecionado) {
-        mostrarMensagem(
-            "Selecione um paciente antes de realizar a chamada.",
-            "erro"
-        );
-        return;
+    function normalizarCPF(valor) {
+        return String(valor || "").replace(/\D/g, "");
     }
 
-    const botao = document.getElementById("btnChamarTV");
-
-    const chamada = {
-        paciente: pacienteSelecionado.nome || "Paciente",
-        localTipo: "TRIAGEM",
-        localNumero: "01"
-    };
-
-    botao.disabled = true;
-    botao.textContent = "⏳ Enviando chamada...";
-
-    try {
-        const resposta = await fetch(`${API_URL}/tv/chamar`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Accept": "application/json"
-            },
-            body: JSON.stringify(chamada)
-        });
-
-        const dados = await resposta.json();
-
-        if (!resposta.ok) {
-            throw new Error(
-                dados.erro || `Erro HTTP ${resposta.status}`
-            );
-        }
-
-        mostrarMensagem(
-            `📺 ${chamada.paciente} chamado para TRIAGEM — SALA 01.`,
-            "sucesso"
-        );
-
-    } catch (erro) {
-        console.error("Erro ao enviar chamada:", erro);
-
-        mostrarMensagem(
-            "❌ Não foi possível enviar a chamada para a TV: " +
-            erro.message,
-            "erro"
-        );
-
-    } finally {
-        botao.disabled = false;
-        botao.textContent = "📺 Chamar paciente na TV";
-    }
-}
-    
-// =========================================================
-// CARREGAR PACIENTES AGUARDANDO TRIAGEM
-// =========================================================
-async function carregarPacientes() {
-    if (carregandoFila) return;
-
-    carregandoFila = true;
-
-    const fila = document.getElementById("fila");
-    const botao = document.getElementById("btnAtualizar");
-
-    botao.disabled = true;
-
-    fila.innerHTML = `
-        <div class="carregando">
-            🔄 Atualizando fila...
-        </div>
-    `;
-
-    try {
-        const resposta = await fetch(
-            `${API_URL}/pacientes/triagem`,
-            {
-                method: "GET",
-                headers: {
-                    "Accept": "application/json"
-                },
-                cache: "no-store"
-            }
-        );
-
-        if (!resposta.ok) {
-            throw new Error(`Erro HTTP ${resposta.status}`);
-        }
-
-        const pacientes = await resposta.json();
-
-        if (!Array.isArray(pacientes)) {
-            throw new Error("Dados inválidos recebidos da API.");
-        }
-
-        fila.innerHTML = "";
-
-        if (pacientes.length === 0) {
-            fila.innerHTML = `
-                <div class="vazia">
-                    🟢 Nenhum paciente aguardando triagem.
-                </div>
-            `;
-            return;
-        }
-
-        pacientes.forEach(function (paciente) {
-            const card = document.createElement("div");
-            card.className = "paciente-fila";
-
-            const info = document.createElement("div");
-            info.className = "paciente-info";
-
-            const nome = document.createElement("strong");
-            nome.textContent = paciente.nome || "Sem nome";
-
-            const detalhes = document.createElement("span");
-            detalhes.textContent =
-                `CPF: ${paciente.cpf || "Não informado"} • ${paciente.tipo || "Particular"}`;
-
-            info.append(nome, detalhes);
-
-            const botaoSelecionar = document.createElement("button");
-            botaoSelecionar.className = "btn-principal";
-            botaoSelecionar.type = "button";
-            botaoSelecionar.textContent = "Selecionar";
-
-            botaoSelecionar.addEventListener("click", function () {
-                selecionarPaciente(paciente);
-            });
-
-            card.append(info, botaoSelecionar);
-            fila.appendChild(card);
-        });
-
-    } catch (erro) {
-        console.error("Erro ao carregar pacientes:", erro);
-
-        fila.innerHTML = `
-            <div class="mensagem-erro">
-                ❌ Não foi possível carregar a fila.<br><br>
-                ${escapeHTML(erro.message)}
-            </div>
-        `;
-
-    } finally {
-        carregandoFila = false;
-        botao.disabled = false;
-    }
-}
-
-// =========================================================
-// SELECIONAR PACIENTE
-// =========================================================
-function selecionarPaciente(paciente) {
-    if (!paciente) {
-        mostrarMensagem("Paciente não encontrado.", "erro");
-        return;
-    }
-
-    pacienteSelecionado = paciente;
-
-    document.getElementById("nome").value =
-        paciente.nome || "";
-
-    document.getElementById("cpf").value =
-        paciente.cpf || "";
-
-    // Habilita o botão de chamada após selecionar o paciente.
-    document.getElementById("btnChamarTV").disabled = false;
-
-    const selecionado =
-        document.getElementById("pacienteSelecionado");
-
-    selecionado.textContent = "";
-
-    const titulo = document.createElement("strong");
-    titulo.textContent = "Paciente selecionado: ";
-
-    const nome = document.createElement("span");
-    nome.textContent = paciente.nome || "";
-
-    const detalhes = document.createElement("small");
-    detalhes.textContent =
-        `CPF: ${paciente.cpf || "Não informado"} • Tipo: ${paciente.tipo || "Particular"}`;
-
-    selecionado.append(
-        titulo,
-        nome,
-        document.createElement("br"),
-        detalhes
-    );
-
-    limparMensagem();
-
-    document.getElementById("sintoma").focus();
-}
-
-// =========================================================
-// SALVAR TRIAGEM
-// =========================================================
-async function salvarTriagem() {
-    if (!pacienteSelecionado) {
-        mostrarMensagem("Selecione um paciente primeiro.", "erro");
-        return;
-    }
-
-    const sintoma =
-        document.getElementById("sintoma").value.trim();
-
-    const temperaturaTexto =
-        document.getElementById("temperatura").value;
-
-    const temperatura =
-        Number(temperaturaTexto);
-
-    const temAlergia =
-        document.getElementById("temAlergia").value;
-
-    const alergiaTexto =
-        document.getElementById("alergia").value.trim();
-
-    const observacao =
-        document.getElementById("observacao").value.trim();
-
-    if (!sintoma) {
-        mostrarMensagem("Selecione o sintoma principal.", "erro");
-        document.getElementById("sintoma").focus();
-        return;
-    }
-
-    if (
-        !temperaturaTexto ||
-        !Number.isFinite(temperatura) ||
-        temperatura < 1 ||
-        temperatura > 50
-    ) {
-        mostrarMensagem("Informe uma temperatura válida.", "erro");
-        document.getElementById("temperatura").focus();
-        return;
-    }
-
-    if (!temAlergia) {
-        mostrarMensagem("Informe se o paciente possui alergia.", "erro");
-        document.getElementById("temAlergia").focus();
-        return;
-    }
-
-    if (temAlergia === "Sim" && !alergiaTexto) {
-        mostrarMensagem("Informe qual é a alergia do paciente.", "erro");
-        document.getElementById("alergia").focus();
-        return;
-    }
-
-    const alergia = temAlergia === "Sim"
-        ? alergiaTexto
-        : "Não";
-
-    const botao =
-        document.getElementById("btnSalvar");
-
-    botao.disabled = true;
-    botao.textContent = "⏳ Salvando...";
-
-    try {
-        const resposta = await fetch(
-            `${API_URL}/triagem`,
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Accept": "application/json"
-                },
-                body: JSON.stringify({
-                    pacienteId: pacienteSelecionado.id,
-                    nome: pacienteSelecionado.nome,
-                    cpf: pacienteSelecionado.cpf || "",
-                    sintoma,
-                    temperatura,
-                    alergia,
-                    observacao
-                })
-            }
-        );
-
-        const dados = await resposta.json();
-
-        if (!resposta.ok) {
-            throw new Error(
-                dados.erro || `Erro HTTP ${resposta.status}`
-            );
-        }
-
-        mostrarMensagem(
-            "✅ Triagem registrada com sucesso! Paciente encaminhado para a fila médica.",
-            "sucesso"
-        );
-
-        limparFormulario();
-
-        await carregarPacientes();
-
-    } catch (erro) {
-        console.error("Erro ao salvar triagem:", erro);
-
-        mostrarMensagem("❌ " + erro.message, "erro");
-
-    } finally {
-        botao.disabled = false;
-        botao.textContent = "🩺 Salvar triagem";
-    }
-}
-
-// =========================================================
-// LIMPAR FORMULÁRIO
-// =========================================================
-function limparFormulario() {
-    pacienteSelecionado = null;
-
-    document.getElementById("nome").value = "";
-    document.getElementById("cpf").value = "";
-    document.getElementById("sintoma").value = "";
-    document.getElementById("temperatura").value = "";
-    document.getElementById("temAlergia").value = "";
-    document.getElementById("alergia").value = "";
-
-    document.getElementById("campoQualAlergia").style.display = "none";
-
-    document.getElementById("observacao").value = "";
-
-    document.getElementById("btnChamarTV").disabled = true;
-
-    document.getElementById("pacienteSelecionado").textContent =
-        "Nenhum paciente selecionado.";
-}
-
-// =========================================================
-// MENSAGENS
-// =========================================================
-function mostrarMensagem(texto, tipo) {
-    const mensagem =
-        document.getElementById("mensagem");
-
-    mensagem.textContent = texto;
-    mensagem.className = tipo;
-    mensagem.style.display = "block";
-}
-
-function limparMensagem() {
-    const mensagem =
-        document.getElementById("mensagem");
-
-    mensagem.textContent = "";
-    mensagem.style.display = "none";
-}
-
-// =========================================================
-// ESCAPAR HTML
-// =========================================================
-function escapeHTML(valor) {
-    return String(valor).replace(
-        /[&<>"']/g,
-        caractere => ({
+    function escaparHTML(valor) {
+        return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
             "&": "&amp;",
             "<": "&lt;",
             ">": "&gt;",
             '"': "&quot;",
             "'": "&#039;"
-        })[caractere]
-    );
-}
-
-// =========================================================
-// ATUALIZAÇÃO AUTOMÁTICA DA FILA
-// =========================================================
-setInterval(function () {
-    if (!document.hidden) {
-        carregarPacientes();
+        })[caractere]);
     }
-}, 5000);
 
-// =========================================================
-// NAVEGAÇÃO AUTOMÁTICA PELO TECLADO
-// =========================================================
-document.addEventListener("keydown", function (event) {
-    const campo = event.target;
+    function mostrarMensagem(texto, tipo) {
+        const elemento = document.getElementById("mensagem");
+        elemento.textContent = texto;
+        elemento.className = "message " + tipo;
+    }
 
-    if (
-        event.ctrlKey ||
-        event.altKey ||
-        event.metaKey
-    ) return;
+    function limparMensagem() {
+        const elemento = document.getElementById("mensagem");
+        elemento.textContent = "";
+        elemento.className = "message";
+    }
 
-    if (
-        document.getElementById("tvModal").classList.contains("ativo")
-    ) return;
+    function verificarPaciente() {
+        const cpfDigitado = normalizarCPF(cpfInput.value);
+        const nomeDigitado = nomeInput.value.trim().toLowerCase();
 
-    const campos = Array.from(
-        document.querySelectorAll(
-            'input:not([type="hidden"]):not([readonly]):not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled])'
-        )
-    ).filter(el => el.offsetParent !== null);
+        pacienteEncontrado = null;
+        btnChamar.disabled = true;
 
-    const indice = campos.indexOf(campo);
+        if (!cpfDigitado) {
+            matchBox.className = "patient-match";
+            matchBox.textContent = "";
+            return;
+        }
 
-    if (indice === -1) return;
+        pacienteEncontrado = pacientesNaFila.find(paciente =>
+            normalizarCPF(paciente.cpf) === cpfDigitado
+        ) || null;
 
-    if (event.key === "Enter") {
-        if (
-            campo.tagName === "TEXTAREA" ||
-            campo.tagName === "BUTTON"
-        ) return;
+        if (pacienteEncontrado) {
+            const nomeCadastro = String(pacienteEncontrado.nome || "").trim().toLowerCase();
 
-        event.preventDefault();
+            if (nomeDigitado && nomeCadastro && nomeDigitado !== nomeCadastro) {
+                pacienteEncontrado = null;
+                matchBox.className = "patient-match invalid";
+                matchBox.textContent = "O CPF foi encontrado, mas o nome digitado não corresponde ao cadastro.";
+                return;
+            }
 
-        if (campos[indice + 1]) {
-            campos[indice + 1].focus();
+            matchBox.className = "patient-match valid";
+            matchBox.textContent = "Cadastro localizado na fila. Paciente pronto para a triagem.";
+            btnChamar.disabled = false;
+            return;
+        }
+
+        matchBox.className = "patient-match invalid";
+        matchBox.textContent = "Paciente não encontrado na fila. Confira o CPF digitado.";
+    }
+
+    async function carregarFila() {
+        const lista = document.getElementById("waitingList");
+        const contador = document.getElementById("waitingCount");
+
+        try {
+            const resposta = await fetch(`${API_URL}/pacientes/triagem`);
+
+            if (!resposta.ok) {
+                throw new Error("Não foi possível carregar a fila.");
+            }
+
+            const dados = await resposta.json();
+
+            pacientesNaFila = Array.isArray(dados)
+                ? dados
+                : Array.isArray(dados.pacientes)
+                    ? dados.pacientes
+                    : [];
+
+            contador.textContent = pacientesNaFila.length;
+
+            if (pacientesNaFila.length === 0) {
+                lista.innerHTML = '<div class="empty-queue">Nenhum paciente aguardando triagem.</div>';
+            } else {
+                lista.innerHTML = pacientesNaFila.map(paciente => `
+                    <div class="queue-item">
+                        <strong>${escaparHTML(paciente.nome || "Paciente sem nome")}</strong>
+                        <span>CPF: ${escaparHTML(paciente.cpf || "Não informado")}</span>
+                    </div>
+                `).join("");
+            }
+
+            verificarPaciente();
+
+        } catch (erro) {
+            lista.innerHTML = '<div class="empty-queue">Não foi possível carregar a fila. Tente novamente.</div>';
+            console.error(erro);
         }
     }
 
-    if (
-        event.key === "ArrowDown" &&
-        campo.tagName !== "SELECT"
-    ) {
-        event.preventDefault();
+    nomeInput.addEventListener("input", verificarPaciente);
+    cpfInput.addEventListener("input", verificarPaciente);
 
-        if (campos[indice + 1]) {
-            campos[indice + 1].focus();
+    async function chamarPacienteNaTV() {
+        verificarPaciente();
+
+        if (!pacienteEncontrado) {
+            mostrarMensagem("Localize um paciente válido na fila antes de realizar a chamada.", "error");
+            return;
+        }
+
+        const nome = nomeInput.value.trim();
+
+        try {
+            const resposta = await fetch(`${API_URL}/tv/chamar`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    paciente: nome,
+                    localTipo: "TRIAGEM",
+                    localNumero: "01"
+                })
+            });
+
+            if (!resposta.ok) {
+                throw new Error("Falha ao enviar a chamada para a TV.");
+            }
+
+            mostrarMensagem("Chamada enviada para o painel da TV.", "success");
+
+        } catch (erro) {
+            mostrarMensagem("Não foi possível chamar o paciente na TV. Verifique a conexão.", "error");
+            console.error(erro);
         }
     }
 
-    if (
-        event.key === "ArrowUp" &&
-        campo.tagName !== "SELECT"
-    ) {
-        event.preventDefault();
+    async function salvarTriagem() {
+        limparMensagem();
+        verificarPaciente();
 
-        if (campos[indice - 1]) {
-            campos[indice - 1].focus();
+        if (!pacienteEncontrado || !pacienteEncontrado.id) {
+            mostrarMensagem("Informe o CPF de um paciente que esteja na fila de triagem.", "error");
+            return;
+        }
+
+        const nome = nomeInput.value.trim();
+        const cpf = cpfInput.value.trim();
+        const sintoma = document.getElementById("sintoma").value.trim();
+        const temperatura = Number(document.getElementById("temperatura").value);
+        const alergia = document.getElementById("alergia").value.trim();
+        const observacao = document.getElementById("observacao").value.trim();
+
+        if (!nome || !cpf || !sintoma || !temperatura || !alergia) {
+            mostrarMensagem("Preencha todos os campos obrigatórios.", "error");
+            return;
+        }
+
+        if (temperatura < 1 || temperatura > 50) {
+            mostrarMensagem("Informe uma temperatura válida.", "error");
+            return;
+        }
+
+        const botao = document.getElementById("btnSalvar");
+        botao.disabled = true;
+        botao.textContent = "Registrando...";
+
+        try {
+            const resposta = await fetch(`${API_URL}/triagem`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    pacienteId: pacienteEncontrado.id,
+                    nome: nome,
+                    cpf: cpf,
+                    sintoma: sintoma,
+                    temperatura: temperatura,
+                    alergia: alergia,
+                    observacao: observacao
+                })
+            });
+
+            const dados = await resposta.json().catch(() => ({}));
+
+            if (!resposta.ok) {
+                throw new Error(dados.mensagem || dados.erro || "Não foi possível registrar a triagem.");
+            }
+
+            mostrarMensagem("Triagem registrada com sucesso!", "success");
+
+            document.getElementById("triagemForm").reset();
+            pacienteEncontrado = null;
+            btnChamar.disabled = true;
+            matchBox.className = "patient-match";
+            matchBox.textContent = "";
+
+            await carregarFila();
+
+        } catch (erro) {
+            mostrarMensagem(erro.message || "Erro ao registrar a triagem.", "error");
+            console.error(erro);
+
+        } finally {
+            botao.disabled = false;
+            botao.textContent = "Registrar triagem";
         }
     }
-});
+
+    function abrirTV() {
+        document.getElementById("tvModal").classList.add("active");
+        document.getElementById("tvFrame").src = "tv.html";
+    }
+
+    function fecharTV() {
+        document.getElementById("tvModal").classList.remove("active");
+    }
+
+    document.getElementById("tvModal").addEventListener("click", evento => {
+        if (evento.target.id === "tvModal") {
+            fecharTV();
+        }
+    });
+
+    carregarFila();
+    setInterval(carregarFila, 5000);
 </script>
 
 </body>
