@@ -1,887 +1,586 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>TV - Chamadas | Sistema Sentinela</title>
+    <title>Painel de Chamadas | Sentinela</title>
 
     <style>
+        :root {
+            --background: #101a27;
+            --surface: #192838;
+            --surface-light: #213548;
+            --cyan: #43d9d0;
+            --white: #f3f8fc;
+            --muted: #a3b5c5;
+            --line: rgba(255,255,255,0.09);
+            --green: #55d69e;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: Arial, Helvetica, sans-serif;
-        }
-
-        :root {
-            --principal: #680E0E;
-            --principal-escuro: #3F0707;
-            --principal-claro: #9E3030;
-            --texto: #241f20;
-            --texto-suave: #756b6b;
-            --borda: #e7dddd;
-            --sombra: 0 12px 35px rgba(0,0,0,.12);
+            font-family: "Segoe UI", Arial, sans-serif;
         }
 
         body {
-            width: 100%;
-            height: 100vh;
-            background: linear-gradient(135deg, #f7f3f3, #fff, #f1eaea);
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 10% 0%, rgba(67,217,208,0.09), transparent 35%),
+                var(--background);
+            color: var(--white);
+            padding: 28px;
+        }
+
+        .topbar {
             display: flex;
-            justify-content: center;
             align-items: center;
-            overflow: hidden;
-            color: var(--texto);
+            justify-content: space-between;
+            gap: 20px;
+            padding-bottom: 23px;
+            border-bottom: 1px solid var(--line);
         }
 
-        .tv-container {
-            width: 96%;
-            height: 96%;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon {
+            width: 47px;
+            height: 47px;
             display: grid;
-            grid-template-columns: 35% 65%;
-            gap: 18px;
-            min-height: 0;
+            place-items: center;
+            border-radius: 14px;
+            background: var(--cyan);
+            color: #10232b;
+            font-size: 25px;
+            font-weight: 900;
         }
 
-        .left-panel,
-        .right-panel {
+        .brand h1 {
+            font-size: 21px;
+            letter-spacing: 1px;
+        }
+
+        .brand p {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 4px;
+            letter-spacing: 1.5px;
+        }
+
+        .system-status {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 12px rgba(85,214,158,0.7);
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: minmax(0, 1.8fr) minmax(270px, 0.8fr);
+            gap: 22px;
+            margin-top: 26px;
+            min-height: 570px;
+        }
+
+        .main-call {
+            background: linear-gradient(145deg, #1c3548, #172838);
+            border: 1px solid rgba(67,217,208,0.2);
+            border-radius: 23px;
+            padding: clamp(25px, 4vw, 55px);
             display: flex;
             flex-direction: column;
-            gap: 18px;
-            min-height: 0;
-        }
-
-        .box {
+            justify-content: center;
             position: relative;
-            background: rgba(255,255,255,.97);
-            border: 1px solid var(--borda);
-            border-radius: 20px;
-            padding: 22px;
-            display: flex;
-            flex-direction: column;
-            box-shadow: var(--sombra);
             overflow: hidden;
+            min-height: 520px;
         }
 
-        .box::before {
+        .main-call::after {
             content: "";
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 7px;
-            background: var(--principal);
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            border: 1px solid rgba(67,217,208,0.08);
+            right: -120px;
+            bottom: -150px;
+            box-shadow:
+                0 0 0 35px rgba(67,217,208,0.025),
+                0 0 0 70px rgba(67,217,208,0.02);
+            pointer-events: none;
         }
 
-        .box-title {
-            color: var(--principal);
-            font-size: clamp(15px, 1.7vw, 25px);
+        .call-label {
+            color: var(--cyan);
+            font-size: 12px;
             font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 18px;
-            text-align: center;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
         }
 
-        /* FILAS DE PACIENTES */
-
-        .waiting-box,
-        .doctor-box {
-            flex: 1;
-            min-height: 0;
-        }
-
-        .waiting-count,
-        .doctor-count {
-            background: #f7eeee;
-            color: var(--principal);
-            border-radius: 10px;
-            padding: 9px;
-            text-align: center;
-            font-weight: 800;
-            font-size: clamp(12px, 1.2vw, 17px);
-            margin-bottom: 12px;
-        }
-
-        .waiting-list,
-        .doctor-list {
-            list-style: none;
-            width: 100%;
-            overflow-y: auto;
-            min-height: 0;
-        }
-
-        .waiting-list li,
-        .doctor-list li {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px;
-            margin-bottom: 9px;
-            border-radius: 11px;
-            background: #faf7f7;
-            border: 1px solid #eee3e3;
-        }
-
-        .waiting-number,
-        .doctor-number {
-            min-width: 34px;
-            height: 34px;
-            border-radius: 9px;
-            background: var(--principal);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-        }
-
-        .waiting-info,
-        .doctor-info {
-            min-width: 0;
-            text-align: left;
-        }
-
-        .waiting-name,
-        .doctor-name {
-            font-size: clamp(12px, 1.15vw, 17px);
-            font-weight: 800;
-            color: var(--texto);
-            overflow-wrap: anywhere;
-        }
-
-        .waiting-type,
-        .doctor-type {
-            font-size: 11px;
-            color: var(--texto-suave);
-            margin-top: 4px;
-        }
-
-        .waiting-empty,
-        .doctor-empty {
-            color: var(--texto-suave);
-            text-align: center;
-            padding: 20px 8px;
-            font-size: 14px;
-            display: block !important;
-        }
-
-        /* CHAMADA ATUAL */
-
-        .patient-box {
-            flex: 4;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            background: linear-gradient(145deg, #fff, #faf5f5);
-        }
-
-        .patient-box .box-title {
-            font-size: clamp(18px, 2.2vw, 32px);
-            margin-bottom: 30px;
+        .call-title {
+            color: var(--muted);
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 13px;
         }
 
         .patient-name {
-            width: 100%;
-            color: var(--principal);
-            font-size: clamp(28px, 5vw, 76px);
-            font-weight: 900;
-            line-height: 1.15;
+            font-size: clamp(34px, 6vw, 68px);
+            line-height: 1.1;
+            font-weight: 800;
+            letter-spacing: -1.8px;
             overflow-wrap: anywhere;
-            text-transform: uppercase;
+            max-width: 900px;
         }
 
-        .patient-name.waiting {
-            color: var(--texto-suave);
-            font-size: clamp(20px, 3.5vw, 48px);
+        .call-divider {
+            width: 85px;
+            height: 4px;
+            background: var(--cyan);
+            border-radius: 5px;
+            margin: 30px 0;
         }
 
-        .patient-status {
-            margin-top: 22px;
-            color: var(--texto-suave);
-            font-size: clamp(12px, 1.3vw, 18px);
-            font-weight: 600;
+        .location-label {
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
         }
 
-        .call-location {
-            margin-top: 24px;
-            padding: 12px 25px;
-            background: #f7eeee;
-            border-radius: 12px;
-            color: var(--principal);
-            font-size: clamp(15px, 1.7vw, 25px);
-            font-weight: 900;
-            text-transform: uppercase;
+        .location-name {
+            font-size: clamp(23px, 3vw, 36px);
+            font-weight: 750;
+            color: var(--cyan);
         }
 
-        /* LOGO */
+        .call-status {
+            margin-top: 35px;
+            color: var(--muted);
+            font-size: 14px;
+        }
 
-        .logo-box {
-            flex: 0.7;
-            background: var(--principal);
-            border: none;
-            flex-direction: row;
-            justify-content: center;
+        .waiting-column {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .queue-panel {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 17px;
+            padding: 22px;
+            flex: 1;
+            min-height: 220px;
+        }
+
+        .queue-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 15px;
+        }
+
+        .queue-heading h2 {
+            font-size: 15px;
+            font-weight: 750;
+        }
+
+        .queue-number {
+            min-width: 29px;
+            height: 29px;
+            display: grid;
+            place-items: center;
+            background: rgba(67,217,208,0.12);
+            color: var(--cyan);
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 13px;
+        }
+
+        .queue-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            max-height: 235px;
+            overflow-y: auto;
+        }
+
+        .queue-item {
+            background: var(--surface-light);
+            padding: 12px 13px;
+            border-radius: 9px;
+            border-left: 3px solid var(--cyan);
+        }
+
+        .queue-item strong {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .queue-item span {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .empty {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+            padding: 10px 0;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
             align-items: center;
             gap: 15px;
+            margin-top: 25px;
+            padding-top: 17px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 11px;
         }
 
-        .logo-box::before {
-            background: rgba(255,255,255,.8);
-        }
-
-        .logo-icon {
-            font-size: clamp(22px, 2.5vw, 38px);
-        }
-
-        .logo-text {
-            color: white;
-            font-size: clamp(18px, 2.2vw, 30px);
+        .footer-brand {
+            color: var(--cyan);
             font-weight: 800;
-        }
-
-        /* ANIMAÇÃO */
-
-        @keyframes flash {
-            0% {
-                transform: scale(1);
-                box-shadow: var(--sombra);
-            }
-
-            30% {
-                transform: scale(1.025);
-                box-shadow:
-                    0 0 0 8px rgba(104,14,14,.12),
-                    0 18px 45px rgba(104,14,14,.25);
-            }
-
-            60% {
-                transform: scale(1.015);
-            }
-
-            100% {
-                transform: scale(1);
-                box-shadow: var(--sombra);
-            }
+            letter-spacing: 1px;
         }
 
         .flash {
-            animation: flash .7s ease 3;
+            animation: destaque 1.1s ease;
         }
 
-        /* RESPONSIVIDADE */
+        @keyframes destaque {
+            0% {
+                border-color: rgba(67,217,208,0.9);
+                box-shadow: 0 0 35px rgba(67,217,208,0.25);
+            }
+            100% {
+                border-color: rgba(67,217,208,0.2);
+                box-shadow: none;
+            }
+        }
 
-        @media (max-width: 800px) {
-
+        @media (max-width: 850px) {
             body {
-                height: auto;
-                min-height: 100vh;
-                overflow-y: auto;
-                align-items: flex-start;
-                padding: 12px;
+                padding: 18px;
             }
 
-            .tv-container {
-                width: 100%;
-                height: auto;
-                min-height: 95vh;
+            .dashboard {
                 grid-template-columns: 1fr;
             }
 
-            .waiting-box,
-            .doctor-box {
-                min-height: 250px;
+            .main-call {
+                min-height: 390px;
             }
 
-            .patient-box {
-                min-height: 300px;
-            }
-
-            .logo-box {
-                min-height: 85px;
-            }
-
-            .waiting-name,
-            .doctor-name {
-                font-size: 15px;
+            .waiting-column {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
             }
         }
 
+        @media (max-width: 550px) {
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .waiting-column {
+                grid-template-columns: 1fr;
+            }
+
+            .main-call {
+                min-height: 350px;
+                padding: 25px;
+            }
+
+            footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
     </style>
 </head>
 
 <body>
 
-<div class="tv-container">
-
-    <!-- PAINEL ESQUERDO -->
-
-    <div class="left-panel">
-
-        <!-- AGUARDANDO TRIAGEM -->
-
-        <div class="box waiting-box">
-
-            <div class="box-title">
-                Aguardando triagem
-            </div>
-
-            <div class="waiting-count" id="waiting-count">
-                0 pacientes aguardando
-            </div>
-
-            <ul class="waiting-list" id="waiting-list">
-                <li class="waiting-empty">
-                    Carregando fila de pacientes...
-                </li>
-            </ul>
-
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">S</div>
+        <div>
+            <h1>SENTINELA</h1>
+            <p>PAINEL DE ATENDIMENTO</p>
         </div>
-
-        <!-- AGUARDANDO MÉDICO -->
-
-        <div class="box doctor-box">
-
-            <div class="box-title">
-                Aguardando atendimento médico
-            </div>
-
-            <div class="doctor-count" id="doctor-count">
-                0 pacientes aguardando
-            </div>
-
-            <ul class="doctor-list" id="doctor-list">
-                <li class="doctor-empty">
-                    Carregando pacientes...
-                </li>
-            </ul>
-
-        </div>
-
     </div>
 
-    <!-- PAINEL DIREITO -->
-
-    <div class="right-panel">
-
-        <!-- CHAMADA ATUAL -->
-
-        <div class="box patient-box">
-            <div class="patient-name waiting" id="patient-name">
-                NENHUMA CHAMADA ATIVA
-            </div>
-
-            <div class="patient-status" id="patient-status">
-                Aguarde a próxima chamada.
-            </div>
-
-            <div class="call-location" id="call-location" hidden>
-            </div>
-
-        </div>
-
-        <!-- LOGO -->
-
-        <div class="box logo-box">
-
-            <div class="logo-icon">🏥</div>
-
-            <div class="logo-text">
-                Sistema Sentinela
-            </div>
-
-        </div>
-
+    <div class="system-status">
+        <span class="status-dot"></span>
+        SISTEMA DE CHAMADAS
     </div>
+</header>
 
-</div>
+<main class="dashboard">
+
+    <section class="main-call" id="mainCall">
+        <div class="call-label">CHAMADA ATUAL</div>
+
+        <div class="call-title" id="call-title">
+            NENHUMA CHAMADA ATIVA
+        </div>
+
+        <div class="patient-name" id="patient-name">
+            Aguardando chamada
+        </div>
+
+        <div class="call-divider"></div>
+
+        <div class="location-label">LOCAL DE ATENDIMENTO</div>
+
+        <div class="location-name" id="call-location">
+            Aguarde novas instruções
+        </div>
+
+        <div class="call-status" id="patient-status">
+            O próximo paciente será chamado em breve.
+        </div>
+    </section>
+
+    <aside class="waiting-column">
+
+        <section class="queue-panel">
+            <div class="queue-heading">
+                <h2>Fila da triagem</h2>
+                <span class="queue-number" id="waiting-count">0</span>
+            </div>
+
+            <div class="queue-list" id="waiting-list">
+                <div class="empty">Carregando pacientes...</div>
+            </div>
+        </section>
+
+        <section class="queue-panel">
+            <div class="queue-heading">
+                <h2>Aguardando médico</h2>
+                <span class="queue-number" id="doctor-count">0</span>
+            </div>
+
+            <div class="queue-list" id="doctor-list">
+                <div class="empty">Carregando pacientes...</div>
+            </div>
+        </section>
+
+    </aside>
+</main>
+
+<footer>
+    <span class="footer-brand">SENTINELA</span>
+    <span>Organização e acompanhamento de atendimentos</span>
+    <span id="lastUpdate">Atualizando informações...</span>
+</footer>
 
 <script>
+    const API_URL = "https://projeto-sentinela-1-792p.onrender.com";
 
-// =====================================================
-// CONFIGURAÇÃO
-// =====================================================
+    let ultimaChamadaId = null;
+    let atualizando = false;
 
-const API_URL =
-    "https://projeto-sentinela-1-792p.onrender.com";
+    function escaparHTML(valor) {
+        return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[caractere]);
+    }
 
-let ultimoId = null;
-let atualizando = false;
+    function identificarTipo(localTipo) {
+        const tipo = String(localTipo || "").toUpperCase();
 
+        if (tipo.includes("TRIAGEM") || tipo.includes("ENFERMAGEM")) {
+            return {
+                titulo: "CHAMADA PARA TRIAGEM",
+                local: "SALA DE TRIAGEM",
+                status: "A equipe de triagem está aguardando o paciente."
+            };
+        }
 
-// =====================================================
-// ELEMENTOS
-// =====================================================
-
-const elementoPaciente =
-    document.getElementById("patient-name");
-
-const elementoStatus =
-    document.getElementById("patient-status");
-
-const elementoTitulo =
-    document.getElementById("call-title");
-
-const elementoLocal =
-    document.getElementById("call-location");
-
-const elementoFila =
-    document.getElementById("waiting-list");
-
-const elementoContagem =
-    document.getElementById("waiting-count");
-
-const elementoFilaMedica =
-    document.getElementById("doctor-list");
-
-const elementoContagemMedica =
-    document.getElementById("doctor-count");
-
-const caixaPaciente =
-    document.querySelector(".patient-box");
-
-
-// =====================================================
-// IDENTIFICAR TIPO DE CHAMADA
-// =====================================================
-
-function identificarTipo(localTipo) {
-
-    const tipo = String(localTipo || "")
-        .trim()
-        .toUpperCase();
-
-    if (
-        tipo.includes("TRIAGEM") ||
-        tipo.includes("ENFERMAGEM")
-    ) {
         return {
-            titulo: "CHAMADA PARA TRIAGEM",
-            local: "SALA DE TRIAGEM",
-            status: "A triagem está chamando o paciente."
+            titulo: "CHAMADA MÉDICA",
+            local: "CONSULTÓRIO",
+            status: "O médico está aguardando o paciente."
         };
     }
 
-    return {
-        titulo: "CHAMADA MÉDICA",
-        local: "CONSULTÓRIO",
-        status: "O médico está chamando o paciente."
-    };
-
-}
-
-
-// =====================================================
-// ATUALIZAR FILA DE TRIAGEM
-// =====================================================
-
-function atualizarFila(pacientes) {
-
-    elementoFila.innerHTML = "";
-
-    if (!Array.isArray(pacientes)) {
-
-        elementoContagem.textContent =
-            "Não foi possível consultar a fila.";
-
-        elementoFila.innerHTML =
-            '<li class="waiting-empty">Erro ao carregar pacientes.</li>';
-
-        return;
-    }
-
-    elementoContagem.textContent =
-        `${pacientes.length} ${
-            pacientes.length === 1
-                ? "paciente aguardando"
-                : "pacientes aguardando"
-        }`;
-
-    if (pacientes.length === 0) {
-
-        const vazio = document.createElement("li");
-
-        vazio.className = "waiting-empty";
-        vazio.textContent =
-            "Nenhum paciente aguardando triagem.";
-
-        elementoFila.appendChild(vazio);
-
-        return;
-    }
-
-    pacientes.forEach(function(paciente, indice) {
-
-        const li = document.createElement("li");
-
-        const numero = document.createElement("div");
-        numero.className = "waiting-number";
-        numero.textContent = indice + 1;
-
-        const info = document.createElement("div");
-        info.className = "waiting-info";
-
-        const nome = document.createElement("div");
-        nome.className = "waiting-name";
-        nome.textContent = paciente.nome || "Paciente";
-
-        const tipo = document.createElement("div");
-        tipo.className = "waiting-type";
-
-        tipo.textContent =
-            paciente.tipo === "Convenio"
-                ? "Convênio"
-                : paciente.tipo || "Atendimento";
-
-        info.appendChild(nome);
-        info.appendChild(tipo);
-
-        li.appendChild(numero);
-        li.appendChild(info);
-
-        elementoFila.appendChild(li);
-
-    });
-
-}
-
-
-// =====================================================
-// ATUALIZAR FILA DE ATENDIMENTO MÉDICO
-// =====================================================
-
-function atualizarFilaMedica(triagens) {
-
-    elementoFilaMedica.innerHTML = "";
-
-    if (!Array.isArray(triagens)) {
-
-        elementoContagemMedica.textContent =
-            "Não foi possível consultar a fila.";
-
-        elementoFilaMedica.innerHTML =
-            '<li class="doctor-empty">Erro ao carregar pacientes.</li>';
-
-        return;
-    }
-
-    elementoContagemMedica.textContent =
-        `${triagens.length} ${
-            triagens.length === 1
-                ? "paciente aguardando"
-                : "pacientes aguardando"
-        }`;
-
-    if (triagens.length === 0) {
-
-        const vazio = document.createElement("li");
-
-        vazio.className = "doctor-empty";
-        vazio.textContent =
-            "Nenhum paciente aguardando atendimento médico.";
-
-        elementoFilaMedica.appendChild(vazio);
-
-        return;
-    }
-
-    triagens.forEach(function(triagem, indice) {
-
-        const li = document.createElement("li");
-
-        const numero = document.createElement("div");
-        numero.className = "doctor-number";
-        numero.textContent = indice + 1;
-
-        const info = document.createElement("div");
-        info.className = "doctor-info";
-
-        const nome = document.createElement("div");
-        nome.className = "doctor-name";
-        nome.textContent = triagem.nome || "Paciente";
-
-        const detalhes = document.createElement("div");
-        detalhes.className = "doctor-type";
-
-        const risco = triagem.risco
-            ? `Risco: ${triagem.risco}`
-            : "Aguardando consulta";
-
-        detalhes.textContent = risco;
-
-        info.appendChild(nome);
-        info.appendChild(detalhes);
-
-        li.appendChild(numero);
-        li.appendChild(info);
-
-        elementoFilaMedica.appendChild(li);
-
-    });
-
-}
-
-
-// =====================================================
-// EXIBIR CHAMADA
-// =====================================================
-
-function exibirChamada(chamada) {
-
-    if (!chamada || !chamada.paciente) {
-
-        exibirSemChamada();
-
-        return;
-    }
-
-    const tipo = identificarTipo(chamada.localTipo);
-
-    const nome = chamada.paciente;
-
-    const identificador =
-        chamada.id ||
-        `${chamada.localTipo}-${chamada.localNumero}-${nome}`;
-
-    elementoTitulo.textContent = tipo.titulo;
-
-    elementoPaciente.textContent = nome;
-
-    elementoPaciente.classList.remove("waiting");
-
-    elementoStatus.textContent = tipo.status;
-
-    elementoLocal.textContent =
-        `${tipo.local} ${chamada.localNumero || "01"}`;
-
-    elementoLocal.hidden = false;
-
-    if (identificador !== ultimoId) {
-
-        ultimoId = identificador;
-
-        caixaPaciente.classList.remove("flash");
-
-        void caixaPaciente.offsetWidth;
-
-        caixaPaciente.classList.add("flash");
-
-    }
-
-}
-
-
-// =====================================================
-// SEM CHAMADA ATIVA
-// =====================================================
-
-function exibirSemChamada() {
-
-    elementoTitulo.textContent =
-        "AGUARDANDO CHAMADA";
-
-    elementoPaciente.textContent =
-        "NENHUMA CHAMADA ATIVA";
-
-    elementoPaciente.classList.add("waiting");
-
-    elementoStatus.textContent =
-        "Aguarde a próxima chamada.";
-
-    elementoLocal.hidden = true;
-
-    ultimoId = null;
-
-}
-
-
-// =====================================================
-// CONSULTAR FILA DE TRIAGEM
-// =====================================================
-
-async function consultarFila() {
-
-    const resposta = await fetch(
-        `${API_URL}/pacientes/triagem`,
-        {
-            method: "GET",
-            headers: {
-                "Accept": "application/json"
-            },
-            cache: "no-store"
+    function exibirChamada(chamada) {
+        if (!chamada) {
+            exibirSemChamada();
+            return;
         }
-    );
 
-    if (!resposta.ok) {
+        const nome = chamada.paciente || chamada.nome || "Paciente";
+        const tipo = identificarTipo(chamada.localTipo);
+        const numero = chamada.localNumero || "01";
 
-        throw new Error(
-            "Erro ao consultar fila de triagem."
-        );
+        document.getElementById("call-title").textContent = tipo.titulo;
+        document.getElementById("patient-name").textContent = nome;
+        document.getElementById("call-location").textContent =
+            `${tipo.local} — ${numero}`;
+        document.getElementById("patient-status").textContent = tipo.status;
 
-    }
+        const identificador = chamada.id || chamada.data || `${nome}-${chamada.localTipo}-${numero}`;
 
-    const pacientes = await resposta.json();
-
-    atualizarFila(pacientes);
-
-}
-
-
-// =====================================================
-// CONSULTAR FILA MÉDICA
-// =====================================================
-
-async function consultarFilaMedica() {
-
-    const resposta = await fetch(
-        `${API_URL}/triagens/aguardando`,
-        {
-            method: "GET",
-            headers: {
-                "Accept": "application/json"
-            },
-            cache: "no-store"
+        if (identificador !== ultimaChamadaId) {
+            const painel = document.getElementById("mainCall");
+            painel.classList.remove("flash");
+            void painel.offsetWidth;
+            painel.classList.add("flash");
+            ultimaChamadaId = identificador;
         }
-    );
-
-    if (!resposta.ok) {
-
-        throw new Error(
-            "Erro ao consultar fila médica."
-        );
-
     }
 
-    const triagens = await resposta.json();
+    function exibirSemChamada() {
+        document.getElementById("call-title").textContent = "NENHUMA CHAMADA ATIVA";
+        document.getElementById("patient-name").textContent = "Aguardando chamada";
+        document.getElementById("call-location").textContent = "Aguarde novas instruções";
+        document.getElementById("patient-status").textContent =
+            "O próximo paciente será chamado em breve.";
+        ultimaChamadaId = null;
+    }
 
-    atualizarFilaMedica(triagens);
+    function renderizarLista(elementoId, contadorId, pacientes) {
+        const lista = document.getElementById(elementoId);
+        const contador = document.getElementById(contadorId);
 
-}
+        contador.textContent = pacientes.length;
 
-
-// =====================================================
-// CONSULTAR CHAMADA ATUAL
-// =====================================================
-
-async function consultarChamadas() {
-
-    const resposta = await fetch(
-        `${API_URL}/tv/chamada`,
-        {
-            method: "GET",
-            headers: {
-                "Accept": "application/json"
-            },
-            cache: "no-store"
+        if (!pacientes.length) {
+            lista.innerHTML = '<div class="empty">Nenhum paciente aguardando atendimento.</div>';
+            return;
         }
-    );
 
-    if (!resposta.ok) {
-
-        throw new Error(
-            "Erro ao consultar chamada atual."
-        );
-
+        lista.innerHTML = pacientes.map(paciente => `
+            <div class="queue-item">
+                <strong>${escaparHTML(paciente.nome || "Paciente sem nome")}</strong>
+                <span>${escaparHTML(paciente.cpf || "Cadastro registrado")}</span>
+            </div>
+        `).join("");
     }
 
-    const dados = await resposta.json();
+    async function carregarTriagem() {
+        try {
+            const resposta = await fetch(`${API_URL}/pacientes/triagem`);
 
-    exibirChamada(dados.chamada || null);
+            if (!resposta.ok) {
+                throw new Error("Erro ao consultar a fila de triagem.");
+            }
 
-}
+            const dados = await resposta.json();
 
+            const pacientes = Array.isArray(dados)
+                ? dados
+                : Array.isArray(dados.pacientes)
+                    ? dados.pacientes
+                    : [];
 
-// =====================================================
-// ATUALIZAR PAINEL COMPLETO
-// =====================================================
+            renderizarLista("waiting-list", "waiting-count", pacientes);
 
-async function atualizar() {
-
-    if (atualizando) return;
-
-    atualizando = true;
-
-
-    // FILA DE TRIAGEM
-
-    try {
-
-        await consultarFila();
-
-    } catch (erro) {
-
-        console.error("Erro na fila de triagem:", erro);
-
-        elementoContagem.textContent =
-            "Erro ao consultar a fila.";
-
-        elementoFila.innerHTML =
-            '<li class="waiting-empty">Verifique a conexão com o servidor.</li>';
-
+        } catch (erro) {
+            document.getElementById("waiting-list").innerHTML =
+                '<div class="empty">Não foi possível carregar a fila.</div>';
+            console.error(erro);
+        }
     }
 
+    async function carregarMedico() {
+        try {
+            const resposta = await fetch(`${API_URL}/triagens/aguardando`);
 
-    // FILA MÉDICA
+            if (!resposta.ok) {
+                throw new Error("Erro ao consultar a fila médica.");
+            }
 
-    try {
+            const dados = await resposta.json();
 
-        await consultarFilaMedica();
+            const pacientes = Array.isArray(dados)
+                ? dados
+                : Array.isArray(dados.pacientes)
+                    ? dados.pacientes
+                    : [];
 
-    } catch (erro) {
+            renderizarLista("doctor-list", "doctor-count", pacientes);
 
-        console.error("Erro na fila médica:", erro);
-
-        elementoContagemMedica.textContent =
-            "Erro ao consultar a fila.";
-
-        elementoFilaMedica.innerHTML =
-            '<li class="doctor-empty">Verifique a conexão com o servidor.</li>';
-
+        } catch (erro) {
+            document.getElementById("doctor-list").innerHTML =
+                '<div class="empty">Não foi possível carregar a fila médica.</div>';
+            console.error(erro);
+        }
     }
 
+    async function carregarChamada() {
+        try {
+            const resposta = await fetch(`${API_URL}/tv/chamada`);
 
-    // CHAMADA ATUAL
+            if (!resposta.ok) {
+                throw new Error("Erro ao consultar a chamada atual.");
+            }
 
-    try {
+            const dados = await resposta.json();
+            exibirChamada(dados.chamada || null);
 
-        await consultarChamadas();
-
-    } catch (erro) {
-
-        console.error("Erro na chamada:", erro);
-
-        elementoTitulo.textContent =
-            "ERRO DE CONEXÃO";
-
-        elementoPaciente.textContent =
-            "NÃO FOI POSSÍVEL ATUALIZAR";
-
-        elementoPaciente.classList.add("waiting");
-
-        elementoStatus.textContent =
-            "Verifique a conexão com o servidor.";
-
-        elementoLocal.hidden = true;
-
+        } catch (erro) {
+            console.error("Erro ao carregar chamada:", erro);
+        }
     }
 
+    async function atualizarPainel() {
+        if (atualizando) return;
 
-    atualizando = false;
+        atualizando = true;
 
-}
+        try {
+            await Promise.all([
+                carregarTriagem(),
+                carregarMedico(),
+                carregarChamada()
+            ]);
 
+            document.getElementById("lastUpdate").textContent =
+                "Última atualização: " + new Date().toLocaleTimeString("pt-BR");
 
-// =====================================================
-// INICIALIZAÇÃO
-// =====================================================
+        } finally {
+            atualizando = false;
+        }
+    }
 
-atualizar();
-
-setInterval(atualizar, 2000);
-
+    atualizarPainel();
+    setInterval(atualizarPainel, 2000);
 </script>
 
 </body>
