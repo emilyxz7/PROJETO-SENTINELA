@@ -1,25 +1,369 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta Médica | Saúde Integra</title>
 
-    <title>Painel de Alunos</title>
-    <header>
-        
-    <div class="container">
+    <link rel="stylesheet" href="css/style.css">
 
-        <p>Demonstração de CRUD Frontend/Backend (Node.js)</p>
-        <button
-            onclick="window.print()"
-            style="
-                margin-top: 1rem; padding: 10px 20px; font-weight: bold; cursor: pointer; 
-                border-radius: 8px; border: none; background-color: white; color: var(--primary-color); 
-                ">Baixar PDF</button>
-    </div>
-    </header>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #edf4fc;
+            color: #173b60;
+        }
+
+        header {
+            background: linear-gradient(120deg, #073b78, #0878c9);
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 23px;
+        }
+
+        header p {
+            margin-top: 5px;
+            opacity: .85;
+        }
+
+        .btn-sair {
+            background: white;
+            color: #0754a0;
+            padding: 11px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        main {
+            width: 92%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .titulo {
+            margin-bottom: 22px;
+        }
+
+        .titulo h2 {
+            color: #0754a0;
+            font-size: 26px;
+        }
+
+        .titulo p {
+            color: #647b92;
+            margin-top: 7px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #dce8f5;
+            box-shadow: 0 5px 18px rgba(20, 65, 110, .07);
+            margin-bottom: 22px;
+        }
+
+        .card h3 {
+            color: #0754a0;
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 15px 0 8px;
+        }
+
+        select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbdced;
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+            background: #fbfdff;
+        }
+
+        select:focus, textarea:focus {
+            border-color: #0878c9;
+            box-shadow: 0 0 0 3px rgba(8, 120, 201, .12);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .dados-paciente {
+            display: none;
+            background: #eef6ff;
+            border: 1px solid #cfe3f8;
+            border-radius: 10px;
+            padding: 17px;
+            margin-top: 18px;
+            line-height: 1.8;
+        }
+
+        .acoes {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        button {
+            border: none;
+            border-radius: 9px;
+            padding: 13px 20px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .btn-confirmar {
+            background: #0878c9;
+            color: white;
+        }
+
+        .btn-confirmar:hover {
+            background: #0754a0;
+        }
+
+        .btn-imprimir {
+            background: #e6f1fc;
+            color: #0754a0;
+        }
+
+        .mensagem {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .vazio {
+            color: #71869b;
+            padding: 15px 0;
+        }
+
+        @media print {
+            header .btn-sair,
+            .acoes,
+            #listaPacientes {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+            }
+
+            main {
+                width: 100%;
+                margin: 0;
+            }
+
+            .card {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+        }
+    </style>
 </head>
+
 <body>
+
+<header>
+    <div>
+        <h1>🏥 Saúde Integra</h1>
+        <p>Sistema de Gestão e Atendimento em Saúde</p>
+    </div>
+
+    <a href="index.html" class="btn-sair">Sair</a>
+</header>
+
+<main>
+
+    <div class="titulo">
+        <h2>Alta Médica</h2>
+        <p>Registre a alta dos pacientes após a conclusão do atendimento.</p>
+    </div>
+
+    <section class="card" id="listaPacientes">
+        <h3>👥 Pacientes disponíveis para alta</h3>
+        <p class="vazio" id="carregando">Carregando pacientes...</p>
+
+        <label for="paciente">Selecione o paciente</label>
+        <select id="paciente" onchange="mostrarPaciente()">
+            <option value="">Selecione um paciente</option>
+        </select>
+
+        <div class="dados-paciente" id="dadosPaciente"></div>
+    </section>
+
+    <section class="card">
+        <h3>📋 Informações da alta</h3>
+
+        <label for="orientacoes">Orientações médicas</label>
+        <textarea
+            id="orientacoes"
+            placeholder="Digite as orientações, recomendações e cuidados para o paciente..."
+        ></textarea>
+
+        <div class="acoes">
+            <button class="btn-confirmar" onclick="confirmarAlta()">
+                Confirmar alta médica
+            </button>
+
+            <button class="btn-imprimir" onclick="window.print()">
+                Baixar / Imprimir PDF
+            </button>
+        </div>
+
+        <p class="mensagem" id="mensagem"></p>
+    </section>
+
+</main>
+
+<script>
+    let pacientes = [];
+    const API_URL = "";
+
+    async function carregarPacientes() {
+        const select = document.getElementById("paciente");
+        const carregando = document.getElementById("carregando");
+
+        try {
+            const resposta = await fetch(`${API_URL}/pacientes`);
+            if (!resposta.ok) throw new Error("Não foi possível buscar os pacientes.");
+
+            pacientes = await resposta.json();
+
+            select.innerHTML = '<option value="">Selecione um paciente</option>';
+
+            const disponiveis = pacientes.filter(p =>
+                p.status === "consulta_finalizada" ||
+                p.status === "finalizado"
+            );
+
+            disponiveis.forEach(p => {
+                const opcao = document.createElement("option");
+                opcao.value = p.id;
+                opcao.textContent = p.nome;
+                select.appendChild(opcao);
+            });
+
+            carregando.textContent = disponiveis.length
+                ? "Selecione um paciente para registrar a alta."
+                : "Não há pacientes aguardando alta no momento.";
+
+        } catch (erro) {
+            carregando.textContent = "Erro ao carregar pacientes. Verifique o servidor.";
+            console.error(erro);
+        }
+    }
+
+    function mostrarPaciente() {
+        const id = document.getElementById("paciente").value;
+        const paciente = pacientes.find(p => String(p.id) === String(id));
+        const area = document.getElementById("dadosPaciente");
+
+        if (!paciente) {
+            area.style.display = "none";
+            return;
+        }
+
+        area.style.display = "block";
+        area.innerHTML = `
+            <strong>Paciente:</strong> ${escapar(paciente.nome)}<br>
+            <strong>CPF:</strong> ${escapar(paciente.cpf || "Não informado")}<br>
+            <strong>Status:</strong> ${escapar(paciente.status || "Não informado")}
+        `;
+    }
+
+    function escapar(valor) {
+        return String(valor).replace(/[&<>"']/g, caractere => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[caractere]);
+    }
+
+    async function confirmarAlta() {
+        const pacienteId = document.getElementById("paciente").value;
+        const orientacoes = document.getElementById("orientacoes").value.trim();
+        const mensagem = document.getElementById("mensagem");
+
+        mensagem.textContent = "";
+
+        if (!pacienteId) {
+            mensagem.style.color = "#d93025";
+            mensagem.textContent = "Selecione um paciente.";
+            return;
+        }
+
+        if (!orientacoes) {
+            mensagem.style.color = "#d93025";
+            mensagem.textContent = "Digite as orientações médicas.";
+            return;
+        }
+
+        const paciente = pacientes.find(p => String(p.id) === String(pacienteId));
+
+        if (!paciente) {
+            mensagem.style.color = "#d93025";
+            mensagem.textContent = "Paciente não encontrado.";
+            return;
+        }
+
+        try {
+            const resposta = await fetch(`${API_URL}/alta`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    pacienteId: paciente.id,
+                    orientacoes: orientacoes
+                })
+            });
+
+            const resultado = await resposta.json();
+
+            if (!resposta.ok || !resultado.sucesso) {
+                throw new Error(resultado.mensagem || "Não foi possível registrar a alta.");
+            }
+
+            mensagem.style.color = "#16834a";
+            mensagem.textContent = "Alta médica registrada com sucesso!";
+
+            document.getElementById("orientacoes").value = "";
+            await carregarPacientes();
+            document.getElementById("dadosPaciente").style.display = "none";
+
+        } catch (erro) {
+            mensagem.style.color = "#d93025";
+            mensagem.textContent = erro.message;
+        }
+    }
+
+    carregarPacientes();
+</script>
+
 </body>
 </html>
