@@ -1,20 +1,21 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Triagem | Sentinela</title>
+    <title>Triagem | Projeto Sentinela</title>
 
     <style>
         :root {
-            --primary: #176b68;
-            --primary-dark: #10504e;
-            --background: #f3f6f5;
+            --primary: #0878c9;
+            --primary-dark: #0754a0;
+            --background: #edf5ff;
             --surface: #ffffff;
-            --text: #203331;
-            --muted: #71817e;
-            --border: #dce6e3;
+            --text: #173b60;
+            --muted: #71869e;
+            --border: #dce8f5;
             --success: #25845b;
             --danger: #c34444;
         }
@@ -23,7 +24,7 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: "Segoe UI", Arial, sans-serif;
+            font-family: Arial, Helvetica, sans-serif;
         }
 
         body {
@@ -33,42 +34,42 @@
         }
 
         header {
-            background: var(--surface);
-            border-bottom: 1px solid var(--border);
-            padding: 22px 5%;
+            background: linear-gradient(120deg, #073b78, #0878c9);
+            padding: 20px 5%;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 20px;
+            box-shadow: 0 5px 18px rgba(7, 59, 120, 0.15);
         }
 
         .brand {
             display: flex;
             align-items: center;
-            gap: 13px;
+            gap: 14px;
         }
 
         .brand-mark {
-            width: 44px;
-            height: 44px;
+            width: 48px;
+            height: 48px;
             border-radius: 13px;
             display: grid;
             place-items: center;
-            background: var(--primary);
-            color: white;
+            background: white;
+            color: var(--primary-dark);
             font-size: 25px;
-            font-weight: 700;
+            font-weight: 800;
         }
 
         .brand h1 {
             font-size: 21px;
-            letter-spacing: -0.5px;
+            color: white;
         }
 
         .brand p {
-            color: var(--muted);
+            color: #dceeff;
             font-size: 12px;
-            margin-top: 3px;
+            margin-top: 4px;
         }
 
         .header-actions {
@@ -89,6 +90,7 @@
         .page-heading h2 {
             font-size: 29px;
             margin-bottom: 7px;
+            color: #073b78;
         }
 
         .page-heading p {
@@ -107,8 +109,8 @@
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 17px;
-            padding: 25px;
-            box-shadow: 0 5px 18px rgba(27, 65, 59, 0.035);
+            padding: 27px;
+            box-shadow: 0 8px 25px rgba(13, 61, 110, 0.06);
         }
 
         .panel-heading {
@@ -121,6 +123,7 @@
 
         .panel-heading h3 {
             font-size: 18px;
+            color: #073b78;
         }
 
         .panel-heading p {
@@ -130,7 +133,7 @@
         }
 
         .section-label {
-            color: var(--primary);
+            color: var(--primary-dark);
             font-size: 11px;
             font-weight: 800;
             letter-spacing: 1.2px;
@@ -158,23 +161,25 @@
         label {
             font-size: 13px;
             font-weight: 650;
+            color: #25466a;
         }
 
         input, textarea {
             width: 100%;
             border: 1px solid var(--border);
-            background: #fbfdfc;
+            background: #f8fbff;
             color: var(--text);
-            border-radius: 9px;
-            padding: 13px 14px;
+            border-radius: 10px;
+            padding: 14px;
             font-size: 14px;
             outline: none;
-            transition: border 0.2s, box-shadow 0.2s;
+            transition: 0.2s;
         }
 
         input:focus, textarea:focus {
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(23, 107, 104, 0.1);
+            box-shadow: 0 0 0 3px rgba(8, 120, 201, 0.12);
+            background: white;
         }
 
         textarea {
@@ -183,7 +188,7 @@
         }
 
         input::placeholder, textarea::placeholder {
-            color: #a2aeab;
+            color: #a2b2c4;
         }
 
         .helper {
@@ -195,7 +200,7 @@
         .patient-match {
             display: none;
             border-radius: 9px;
-            padding: 11px 13px;
+            padding: 12px 14px;
             font-size: 12px;
             margin-top: 13px;
             line-height: 1.5;
@@ -216,7 +221,7 @@
         .button {
             border: 0;
             border-radius: 9px;
-            padding: 12px 17px;
+            padding: 13px 17px;
             cursor: pointer;
             font-weight: 700;
             font-size: 13px;
@@ -228,23 +233,23 @@
         }
 
         .button-primary {
-            background: var(--primary);
+            background: linear-gradient(100deg, #0754a0, #078bd7);
             color: white;
         }
 
         .button-primary:hover {
-            background: var(--primary-dark);
+            box-shadow: 0 7px 17px rgba(8, 120, 201, 0.2);
         }
 
         .button-outline {
             background: white;
-            color: var(--primary);
+            color: var(--primary-dark);
             border: 1px solid var(--primary);
         }
 
         .button-light {
-            background: #edf4f2;
-            color: var(--primary);
+            background: #e8f3ff;
+            color: var(--primary-dark);
         }
 
         .button:disabled {
@@ -267,13 +272,13 @@
         }
 
         .queue-count {
-            min-width: 32px;
-            height: 32px;
-            border-radius: 9px;
+            min-width: 35px;
+            height: 35px;
+            border-radius: 10px;
             display: grid;
             place-items: center;
-            background: #e8f3f1;
-            color: var(--primary);
+            background: #e8f3ff;
+            color: var(--primary-dark);
             font-weight: 800;
             font-size: 14px;
         }
@@ -287,16 +292,17 @@
         }
 
         .queue-item {
-            padding: 14px;
+            padding: 15px;
             border: 1px solid var(--border);
             border-radius: 11px;
-            background: #fbfdfc;
+            background: #f8fbff;
         }
 
         .queue-item strong {
             display: block;
             font-size: 13px;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
+            color: #173b60;
         }
 
         .queue-item span {
@@ -345,7 +351,7 @@
             position: fixed;
             inset: 0;
             z-index: 1000;
-            background: rgba(10, 30, 28, 0.75);
+            background: rgba(7, 35, 70, 0.78);
             padding: 25px;
             align-items: center;
             justify-content: center;
@@ -375,6 +381,7 @@
 
         .modal-header strong {
             font-size: 14px;
+            color: #073b78;
         }
 
         .modal iframe {
@@ -397,14 +404,11 @@
             header {
                 padding: 15px 4%;
                 align-items: flex-start;
+                flex-direction: column;
             }
 
             .brand h1 {
                 font-size: 17px;
-            }
-
-            .header-actions {
-                flex-direction: column;
             }
 
             main {
@@ -443,8 +447,9 @@
 <header>
     <div class="brand">
         <div class="brand-mark">S</div>
+
         <div>
-            <h1>Sentinela</h1>
+            <h1>Projeto Sentinela</h1>
             <p>Sistema de Gestão em Saúde</p>
         </div>
     </div>
@@ -457,6 +462,7 @@
 </header>
 
 <main>
+
     <div class="page-heading">
         <h2>Registro de triagem</h2>
         <p>Registre as informações do paciente e acompanhe a fila de atendimento.</p>
@@ -465,10 +471,11 @@
     <div class="layout">
 
         <section class="panel">
+
             <div class="panel-heading">
                 <div>
                     <h3>Dados do atendimento</h3>
-                    <p>Preencha os campos manualmente</p>
+                    <p>Preencha os campos abaixo</p>
                 </div>
             </div>
 
@@ -477,16 +484,35 @@
                 <div class="section-label">Identificação do paciente</div>
 
                 <div class="form-grid">
+
                     <div class="field">
                         <label for="nome">Nome completo</label>
-                        <input id="nome" type="text" placeholder="Digite o nome do paciente" autocomplete="off" required>
+
+                        <input
+                            id="nome"
+                            type="text"
+                            placeholder="Digite o nome do paciente"
+                            autocomplete="off"
+                            required
+                        >
                     </div>
 
                     <div class="field">
                         <label for="cpf">CPF</label>
-                        <input id="cpf" type="text" placeholder="Digite o CPF cadastrado" autocomplete="off" required>
-                        <span class="helper">O CPF será usado para localizar o cadastro na fila.</span>
+
+                        <input
+                            id="cpf"
+                            type="text"
+                            placeholder="Digite o CPF cadastrado"
+                            autocomplete="off"
+                            required
+                        >
+
+                        <span class="helper">
+                            O CPF será usado para localizar o cadastro na fila.
+                        </span>
                     </div>
+
                 </div>
 
                 <div id="patientMatch" class="patient-match"></div>
@@ -494,78 +520,140 @@
                 <div class="section-label">Informações da triagem</div>
 
                 <div class="form-grid">
+
                     <div class="field full">
                         <label for="sintoma">Sintoma principal</label>
-                        <input id="sintoma" type="text" placeholder="Descreva o sintoma apresentado" required>
+
+                        <input
+                            id="sintoma"
+                            type="text"
+                            placeholder="Descreva o sintoma apresentado"
+                            required
+                        >
                     </div>
 
                     <div class="field">
                         <label for="temperatura">Temperatura (°C)</label>
-                        <input id="temperatura" type="number" min="1" max="50" step="0.1" placeholder="Ex.: 36.5" required>
+
+                        <input
+                            id="temperatura"
+                            type="number"
+                            min="1"
+                            max="50"
+                            step="0.1"
+                            placeholder="Ex.: 36.5"
+                            required
+                        >
                     </div>
 
                     <div class="field">
                         <label for="alergia">Alergias</label>
-                        <input id="alergia" type="text" placeholder="Digite a alergia ou Não" required>
+
+                        <input
+                            id="alergia"
+                            type="text"
+                            placeholder="Digite a alergia ou Não"
+                            required
+                        >
                     </div>
 
                     <div class="field full">
                         <label for="observacao">Observações adicionais</label>
-                        <textarea id="observacao" placeholder="Registre informações complementares..."></textarea>
+
+                        <textarea
+                            id="observacao"
+                            placeholder="Registre informações complementares..."
+                        ></textarea>
                     </div>
+
                 </div>
 
                 <div id="mensagem" class="message"></div>
 
                 <div class="form-actions">
-                    <button type="button" class="button button-outline" id="btnChamarTV" onclick="chamarPacienteNaTV()" disabled>
+
+                    <button
+                        type="button"
+                        class="button button-outline"
+                        id="btnChamarTV"
+                        onclick="chamarPacienteNaTV()"
+                        disabled
+                    >
                         Chamar na TV
                     </button>
 
-                    <button type="submit" class="button button-primary" id="btnSalvar">
+                    <button
+                        type="submit"
+                        class="button button-primary"
+                        id="btnSalvar"
+                    >
                         Registrar triagem
                     </button>
+
                 </div>
 
                 <p class="disclaimer">
                     Este sistema é um projeto demonstrativo. A avaliação e a classificação clínica devem ser realizadas e validadas por profissionais habilitados.
                 </p>
+
             </form>
         </section>
 
         <aside class="panel queue-panel">
+
             <div class="panel-heading">
                 <div>
                     <h3>Aguardando triagem</h3>
                     <p>Pacientes cadastrados na fila</p>
                 </div>
+
                 <div class="queue-count" id="waitingCount">0</div>
             </div>
 
             <div class="queue-list" id="waitingList">
-                <div class="empty-queue">Carregando pacientes...</div>
+                <div class="empty-queue">
+                    Carregando pacientes...
+                </div>
             </div>
 
-            <button class="button button-light" style="width:100%; margin-top:16px;" onclick="carregarFila()">
+            <button
+                class="button button-light"
+                style="width:100%; margin-top:16px;"
+                onclick="carregarFila()"
+            >
                 Atualizar fila
             </button>
+
         </aside>
 
     </div>
+
 </main>
 
 <div class="modal" id="tvModal">
+
     <div class="modal-content">
+
         <div class="modal-header">
             <strong>Painel de chamadas — Sentinela</strong>
-            <button class="button button-outline" onclick="fecharTV()">Fechar</button>
+
+            <button class="button button-outline" onclick="fecharTV()">
+                Fechar
+            </button>
         </div>
-        <iframe id="tvFrame" src="tv.html" title="Painel de chamadas"></iframe>
+
+        <iframe
+            id="tvFrame"
+            src="tv.html"
+            title="Painel de chamadas"
+        ></iframe>
+
     </div>
+
 </div>
 
 <script>
-    const API_URL = "https://projeto-sentinela-1-792p.onrender.com";
+    const API_URL = "";
 
     let pacientesNaFila = [];
     let pacienteEncontrado = null;
@@ -643,7 +731,9 @@
         const contador = document.getElementById("waitingCount");
 
         try {
-            const resposta = await fetch(`${API_URL}/pacientes/triagem`);
+            const resposta = await fetch(`${API_URL}/pacientes/triagem`, {
+                credentials: "same-origin"
+            });
 
             if (!resposta.ok) {
                 throw new Error("Não foi possível carregar a fila.");
@@ -685,7 +775,10 @@
         verificarPaciente();
 
         if (!pacienteEncontrado) {
-            mostrarMensagem("Localize um paciente válido na fila antes de realizar a chamada.", "error");
+            mostrarMensagem(
+                "Localize um paciente válido na fila antes de realizar a chamada.",
+                "error"
+            );
             return;
         }
 
@@ -697,6 +790,7 @@
                 headers: {
                     "Content-Type": "application/json"
                 },
+                credentials: "same-origin",
                 body: JSON.stringify({
                     paciente: nome,
                     localTipo: "TRIAGEM",
@@ -704,14 +798,21 @@
                 })
             });
 
+            const dados = await resposta.json().catch(() => ({}));
+
             if (!resposta.ok) {
-                throw new Error("Falha ao enviar a chamada para a TV.");
+                throw new Error(
+                    dados.erro || dados.mensagem || "Falha ao enviar a chamada para a TV."
+                );
             }
 
             mostrarMensagem("Chamada enviada para o painel da TV.", "success");
 
         } catch (erro) {
-            mostrarMensagem("Não foi possível chamar o paciente na TV. Verifique a conexão.", "error");
+            mostrarMensagem(
+                "Não foi possível chamar o paciente na TV: " + erro.message,
+                "error"
+            );
             console.error(erro);
         }
     }
@@ -721,7 +822,10 @@
         verificarPaciente();
 
         if (!pacienteEncontrado || !pacienteEncontrado.id) {
-            mostrarMensagem("Informe o CPF de um paciente que esteja na fila de triagem.", "error");
+            mostrarMensagem(
+                "Informe o CPF de um paciente que esteja na fila de triagem.",
+                "error"
+            );
             return;
         }
 
@@ -752,6 +856,7 @@
                 headers: {
                     "Content-Type": "application/json"
                 },
+                credentials: "same-origin",
                 body: JSON.stringify({
                     pacienteId: pacienteEncontrado.id,
                     nome: nome,
@@ -766,7 +871,11 @@
             const dados = await resposta.json().catch(() => ({}));
 
             if (!resposta.ok) {
-                throw new Error(dados.mensagem || dados.erro || "Não foi possível registrar a triagem.");
+                throw new Error(
+                    dados.mensagem ||
+                    dados.erro ||
+                    "Não foi possível registrar a triagem."
+                );
             }
 
             mostrarMensagem("Triagem registrada com sucesso!", "success");
@@ -780,7 +889,10 @@
             await carregarFila();
 
         } catch (erro) {
-            mostrarMensagem(erro.message || "Erro ao registrar a triagem.", "error");
+            mostrarMensagem(
+                erro.message || "Erro ao registrar a triagem.",
+                "error"
+            );
             console.error(erro);
 
         } finally {
