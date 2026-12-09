@@ -4,325 +4,146 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel de Chamadas | Sentinela</title>
+    <title>Painel TV | Saúde Integra</title>
 
     <style>
-        :root {
-            --background: #101a27;
-            --surface: #192838;
-            --surface-light: #213548;
-            --cyan: #43d9d0;
-            --white: #f3f8fc;
-            --muted: #a3b5c5;
-            --line: rgba(255,255,255,0.09);
-            --green: #55d69e;
-        }
-
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: "Segoe UI", Arial, sans-serif;
+            box-sizing: border-box;
         }
 
         body {
+            font-family: Arial, sans-serif;
+            background: #f0f7ff;
+            color: #123b66;
             min-height: 100vh;
-            background:
-                radial-gradient(circle at 10% 0%, rgba(67,217,208,0.09), transparent 35%),
-                var(--background);
-            color: var(--white);
-            padding: 28px;
         }
 
-        .topbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            padding-bottom: 23px;
-            border-bottom: 1px solid var(--line);
+        header {
+            background: linear-gradient(135deg, #063b70, #0878c9);
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
         }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .brand-icon {
-            width: 47px;
-            height: 47px;
-            display: grid;
-            place-items: center;
-            border-radius: 14px;
-            background: var(--cyan);
-            color: #10232b;
-            font-size: 25px;
-            font-weight: 900;
-        }
-
-        .brand h1 {
-            font-size: 21px;
-            letter-spacing: 1px;
-        }
-
-        .brand p {
-            color: var(--muted);
-            font-size: 11px;
-            margin-top: 4px;
-            letter-spacing: 1.5px;
-        }
-
-        .system-status {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            color: var(--green);
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-        }
-
-        .status-dot {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: var(--green);
-            box-shadow: 0 0 12px rgba(85,214,158,0.7);
-        }
-
-        .dashboard {
-            display: grid;
-            grid-template-columns: minmax(0, 1.8fr) minmax(270px, 0.8fr);
-            gap: 22px;
-            margin-top: 26px;
-            min-height: 570px;
-        }
-
-        .main-call {
-            background: linear-gradient(145deg, #1c3548, #172838);
-            border: 1px solid rgba(67,217,208,0.2);
-            border-radius: 23px;
-            padding: clamp(25px, 4vw, 55px);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-            min-height: 520px;
-        }
-
-        .main-call::after {
-            content: "";
-            position: absolute;
-            width: 340px;
-            height: 340px;
-            border-radius: 50%;
-            border: 1px solid rgba(67,217,208,0.08);
-            right: -120px;
-            bottom: -150px;
-            box-shadow:
-                0 0 0 35px rgba(67,217,208,0.025),
-                0 0 0 70px rgba(67,217,208,0.02);
-            pointer-events: none;
-        }
-
-        .call-label {
-            color: var(--cyan);
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 3px;
-            margin-bottom: 28px;
-        }
-
-        .call-title {
-            color: var(--muted);
-            font-size: 17px;
-            font-weight: 600;
-            margin-bottom: 13px;
-        }
-
-        .patient-name {
-            font-size: clamp(34px, 6vw, 68px);
-            line-height: 1.1;
-            font-weight: 800;
-            letter-spacing: -1.8px;
-            overflow-wrap: anywhere;
-            max-width: 900px;
-        }
-
-        .call-divider {
-            width: 85px;
-            height: 4px;
-            background: var(--cyan);
-            border-radius: 5px;
-            margin: 30px 0;
-        }
-
-        .location-label {
-            color: var(--muted);
-            font-size: 12px;
-            letter-spacing: 2px;
+        header h1 {
+            font-size: 34px;
             margin-bottom: 8px;
         }
 
-        .location-name {
-            font-size: clamp(23px, 3vw, 36px);
-            font-weight: 750;
-            color: var(--cyan);
+        header p {
+            font-size: 17px;
         }
 
-        .call-status {
-            margin-top: 35px;
-            color: var(--muted);
-            font-size: 14px;
+        .principal {
+            width: 92%;
+            max-width: 1200px;
+            margin: 35px auto;
         }
 
-        .waiting-column {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
+        .chamada {
+            background: white;
+            border: 2px solid #b8dcfa;
+            border-radius: 22px;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 70, 130, 0.10);
         }
 
-        .queue-panel {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 17px;
-            padding: 22px;
-            flex: 1;
-            min-height: 220px;
+        .chamada h2 {
+            background: #07558e;
+            color: white;
+            padding: 17px;
+            border-radius: 12px;
+            font-size: 26px;
+            margin-bottom: 25px;
         }
 
-        .queue-heading {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid var(--line);
+        #nomePaciente {
+            color: #063b70;
+            font-size: clamp(32px, 6vw, 60px);
+            font-weight: bold;
+            margin: 25px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .sem-chamada {
+            color: #7190ad !important;
+            font-size: 25px !important;
+        }
+
+        .consultorio {
+            display: inline-block;
+            background: #0878c9;
+            color: white;
+            padding: 17px 35px;
+            border-radius: 12px;
+            font-size: 25px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .historico {
+            margin-top: 30px;
+            background: white;
+            border: 2px solid #b8dcfa;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 70, 130, 0.08);
+        }
+
+        .historico h2 {
+            background: #07558e;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
             margin-bottom: 15px;
         }
 
-        .queue-heading h2 {
-            font-size: 15px;
-            font-weight: 750;
-        }
-
-        .queue-number {
-            min-width: 29px;
-            height: 29px;
-            display: grid;
-            place-items: center;
-            background: rgba(67,217,208,0.12);
-            color: var(--cyan);
-            border-radius: 8px;
-            font-weight: 800;
-            font-size: 13px;
-        }
-
-        .queue-list {
-            display: flex;
-            flex-direction: column;
-            gap: 9px;
-            max-height: 235px;
-            overflow-y: auto;
-        }
-
-        .queue-item {
-            background: var(--surface-light);
-            padding: 12px 13px;
-            border-radius: 9px;
-            border-left: 3px solid var(--cyan);
-        }
-
-        .queue-item strong {
-            display: block;
-            font-size: 12px;
-            margin-bottom: 4px;
-        }
-
-        .queue-item span {
-            color: var(--muted);
-            font-size: 10px;
-        }
-
-        .empty {
-            color: var(--muted);
-            font-size: 12px;
-            line-height: 1.6;
-            padding: 10px 0;
-        }
-
-        footer {
+        .item {
+            padding: 17px;
+            border-bottom: 1px solid #d8eafa;
             display: flex;
             justify-content: space-between;
-            align-items: center;
             gap: 15px;
-            margin-top: 25px;
-            padding-top: 17px;
-            border-top: 1px solid var(--line);
-            color: var(--muted);
-            font-size: 11px;
+            flex-wrap: wrap;
+            color: #174d7d;
         }
 
-        .footer-brand {
-            color: var(--cyan);
-            font-weight: 800;
-            letter-spacing: 1px;
+        .item:nth-child(even) {
+            background: #f0f7ff;
         }
 
-        .flash {
-            animation: destaque 1.1s ease;
+        .item strong {
+            color: #07558e;
         }
 
-        @keyframes destaque {
-            0% {
-                border-color: rgba(67,217,208,0.9);
-                box-shadow: 0 0 35px rgba(67,217,208,0.25);
-            }
-            100% {
-                border-color: rgba(67,217,208,0.2);
-                box-shadow: none;
-            }
+        .vazio {
+            color: #7190ad;
+            text-align: center;
+            padding: 20px;
         }
 
-        @media (max-width: 850px) {
-            body {
-                padding: 18px;
-            }
-
-            .dashboard {
-                grid-template-columns: 1fr;
-            }
-
-            .main-call {
-                min-height: 390px;
-            }
-
-            .waiting-column {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-            }
+        .rodape {
+            background: #063b70;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 40px;
         }
 
-        @media (max-width: 550px) {
-            .topbar {
-                align-items: flex-start;
-                flex-direction: column;
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 25px;
             }
 
-            .waiting-column {
-                grid-template-columns: 1fr;
+            .chamada {
+                padding: 25px 15px;
             }
 
-            .main-call {
-                min-height: 350px;
-                padding: 25px;
-            }
-
-            footer {
-                flex-direction: column;
-                align-items: flex-start;
+            .consultorio {
+                font-size: 19px;
             }
         }
     </style>
@@ -330,258 +151,139 @@
 
 <body>
 
-<header class="topbar">
-    <div class="brand">
-        <div class="brand-icon">S</div>
-        <div>
-            <h1>SENTINELA</h1>
-            <p>PAINEL DE ATENDIMENTO</p>
-        </div>
-    </div>
+    <header>
+        <h1>🏥 SAÚDE INTEGRA</h1>
+        <p>Painel de Chamada de Pacientes</p>
+    </header>
 
-    <div class="system-status">
-        <span class="status-dot"></span>
-        SISTEMA DE CHAMADAS
-    </div>
-</header>
+    <main class="principal">
 
-<main class="dashboard">
+        <section class="chamada">
+            <h2>🔔 PACIENTE CHAMADO</h2>
 
-    <section class="main-call" id="mainCall">
-        <div class="call-label">CHAMADA ATUAL</div>
-
-        <div class="call-title" id="call-title">
-            NENHUMA CHAMADA ATIVA
-        </div>
-
-        <div class="patient-name" id="patient-name">
-            Aguardando chamada
-        </div>
-
-        <div class="call-divider"></div>
-
-        <div class="location-label">LOCAL DE ATENDIMENTO</div>
-
-        <div class="location-name" id="call-location">
-            Aguarde novas instruções
-        </div>
-
-        <div class="call-status" id="patient-status">
-            O próximo paciente será chamado em breve.
-        </div>
-    </section>
-
-    <aside class="waiting-column">
-
-        <section class="queue-panel">
-            <div class="queue-heading">
-                <h2>Fila da triagem</h2>
-                <span class="queue-number" id="waiting-count">0</span>
+            <div id="nomePaciente" class="sem-chamada">
+                Aguardando chamada...
             </div>
 
-            <div class="queue-list" id="waiting-list">
-                <div class="empty">Carregando pacientes...</div>
+            <div class="consultorio" id="consultorio">
+                Consultório --
             </div>
         </section>
 
-        <section class="queue-panel">
-            <div class="queue-heading">
-                <h2>Aguardando médico</h2>
-                <span class="queue-number" id="doctor-count">0</span>
-            </div>
+        <section class="historico">
+            <h2>📋 Últimas chamadas</h2>
 
-            <div class="queue-list" id="doctor-list">
-                <div class="empty">Carregando pacientes...</div>
+            <div id="listaHistorico">
+                <div class="vazio">Carregando histórico...</div>
             </div>
         </section>
 
-    </aside>
-</main>
+    </main>
 
-<footer>
-    <span class="footer-brand">SENTINELA</span>
-    <span>Organização e acompanhamento de atendimentos</span>
-    <span id="lastUpdate">Atualizando informações...</span>
-</footer>
+    <footer class="rodape">
+        Saúde Integra — Sistema de Gestão e Atendimento em Saúde
+    </footer>
 
-<script>
-    const API_URL = "https://projeto-sentinela-1-792p.onrender.com";
+    <script>
+        async function carregarChamada() {
+            try {
+                const resposta = await fetch("/tv/chamada", {
+                    cache: "no-store"
+                });
 
-    let ultimaChamadaId = null;
-    let atualizando = false;
+                if (!resposta.ok) {
+                    throw new Error("Erro ao carregar chamada.");
+                }
 
-    function escaparHTML(valor) {
-        return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        })[caractere]);
-    }
+                const resultado = await resposta.json();
+                const chamada = resultado.data || resultado;
 
-    function identificarTipo(localTipo) {
-        const tipo = String(localTipo || "").toUpperCase();
+                const nome = chamada.nome ||
+                    chamada.paciente ||
+                    chamada.pacienteNome;
 
-        if (tipo.includes("TRIAGEM") || tipo.includes("ENFERMAGEM")) {
-            return {
-                titulo: "CHAMADA PARA TRIAGEM",
-                local: "SALA DE TRIAGEM",
-                status: "A equipe de triagem está aguardando o paciente."
-            };
-        }
+                if (nome) {
+                    document.getElementById("nomePaciente").textContent = nome;
+                    document.getElementById("nomePaciente").className = "";
 
-        return {
-            titulo: "CHAMADA MÉDICA",
-            local: "CONSULTÓRIO",
-            status: "O médico está aguardando o paciente."
-        };
-    }
+                    document.getElementById("consultorio").textContent =
+                        (chamada.localTipo || "CONSULTÓRIO") + " " +
+                        (chamada.localNumero || "01");
+                } else {
+                    document.getElementById("nomePaciente").textContent =
+                        "Aguardando chamada...";
 
-    function exibirChamada(chamada) {
-        if (!chamada) {
-            exibirSemChamada();
-            return;
-        }
+                    document.getElementById("nomePaciente").className =
+                        "sem-chamada";
 
-        const nome = chamada.paciente || chamada.nome || "Paciente";
-        const tipo = identificarTipo(chamada.localTipo);
-        const numero = chamada.localNumero || "01";
+                    document.getElementById("consultorio").textContent =
+                        "Consultório --";
+                }
 
-        document.getElementById("call-title").textContent = tipo.titulo;
-        document.getElementById("patient-name").textContent = nome;
-        document.getElementById("call-location").textContent =
-            `${tipo.local} — ${numero}`;
-        document.getElementById("patient-status").textContent = tipo.status;
-
-        const identificador = chamada.id || chamada.data || `${nome}-${chamada.localTipo}-${numero}`;
-
-        if (identificador !== ultimaChamadaId) {
-            const painel = document.getElementById("mainCall");
-            painel.classList.remove("flash");
-            void painel.offsetWidth;
-            painel.classList.add("flash");
-            ultimaChamadaId = identificador;
-        }
-    }
-
-    function exibirSemChamada() {
-        document.getElementById("call-title").textContent = "NENHUMA CHAMADA ATIVA";
-        document.getElementById("patient-name").textContent = "Aguardando chamada";
-        document.getElementById("call-location").textContent = "Aguarde novas instruções";
-        document.getElementById("patient-status").textContent =
-            "O próximo paciente será chamado em breve.";
-        ultimaChamadaId = null;
-    }
-
-    function renderizarLista(elementoId, contadorId, pacientes) {
-        const lista = document.getElementById(elementoId);
-        const contador = document.getElementById(contadorId);
-
-        contador.textContent = pacientes.length;
-
-        if (!pacientes.length) {
-            lista.innerHTML = '<div class="empty">Nenhum paciente aguardando atendimento.</div>';
-            return;
-        }
-
-        lista.innerHTML = pacientes.map(paciente => `
-            <div class="queue-item">
-                <strong>${escaparHTML(paciente.nome || "Paciente sem nome")}</strong>
-                <span>${escaparHTML(paciente.cpf || "Cadastro registrado")}</span>
-            </div>
-        `).join("");
-    }
-
-    async function carregarTriagem() {
-        try {
-            const resposta = await fetch(`${API_URL}/pacientes/triagem`);
-
-            if (!resposta.ok) {
-                throw new Error("Erro ao consultar a fila de triagem.");
+            } catch (erro) {
+                console.error(erro);
             }
-
-            const dados = await resposta.json();
-
-            const pacientes = Array.isArray(dados)
-                ? dados
-                : Array.isArray(dados.pacientes)
-                    ? dados.pacientes
-                    : [];
-
-            renderizarLista("waiting-list", "waiting-count", pacientes);
-
-        } catch (erro) {
-            document.getElementById("waiting-list").innerHTML =
-                '<div class="empty">Não foi possível carregar a fila.</div>';
-            console.error(erro);
         }
-    }
 
-    async function carregarMedico() {
-        try {
-            const resposta = await fetch(`${API_URL}/triagens/aguardando`);
+        async function carregarHistorico() {
+            const lista = document.getElementById("listaHistorico");
 
-            if (!resposta.ok) {
-                throw new Error("Erro ao consultar a fila médica.");
+            try {
+                const resposta = await fetch("/tv/historico", {
+                    cache: "no-store"
+                });
+
+                if (!resposta.ok) {
+                    throw new Error("Erro ao carregar histórico.");
+                }
+
+                const resultado = await resposta.json();
+
+                const historico = Array.isArray(resultado)
+                    ? resultado
+                    : resultado.data || [];
+
+                lista.innerHTML = "";
+
+                if (historico.length === 0) {
+                    lista.innerHTML =
+                        '<div class="vazio">Nenhuma chamada registrada.</div>';
+                    return;
+                }
+
+                historico.slice(0, 10).forEach(item => {
+                    const linha = document.createElement("div");
+                    linha.className = "item";
+
+                    const nome = document.createElement("strong");
+                    nome.textContent =
+                        item.nome || item.paciente || "Paciente";
+
+                    const local = document.createElement("span");
+                    local.textContent =
+                        (item.localTipo || "CONSULTÓRIO") + " " +
+                        (item.localNumero || "01");
+
+                    linha.append(nome, local);
+                    lista.appendChild(linha);
+                });
+
+            } catch (erro) {
+                console.error(erro);
+
+                lista.innerHTML =
+                    '<div class="vazio">Não foi possível carregar o histórico.</div>';
             }
-
-            const dados = await resposta.json();
-
-            const pacientes = Array.isArray(dados)
-                ? dados
-                : Array.isArray(dados.pacientes)
-                    ? dados.pacientes
-                    : [];
-
-            renderizarLista("doctor-list", "doctor-count", pacientes);
-
-        } catch (erro) {
-            document.getElementById("doctor-list").innerHTML =
-                '<div class="empty">Não foi possível carregar a fila médica.</div>';
-            console.error(erro);
         }
-    }
 
-    async function carregarChamada() {
-        try {
-            const resposta = await fetch(`${API_URL}/tv/chamada`);
-
-            if (!resposta.ok) {
-                throw new Error("Erro ao consultar a chamada atual.");
-            }
-
-            const dados = await resposta.json();
-            exibirChamada(dados.chamada || null);
-
-        } catch (erro) {
-            console.error("Erro ao carregar chamada:", erro);
+        async function atualizarPainel() {
+            await carregarChamada();
+            await carregarHistorico();
         }
-    }
 
-    async function atualizarPainel() {
-        if (atualizando) return;
-
-        atualizando = true;
-
-        try {
-            await Promise.all([
-                carregarTriagem(),
-                carregarMedico(),
-                carregarChamada()
-            ]);
-
-            document.getElementById("lastUpdate").textContent =
-                "Última atualização: " + new Date().toLocaleTimeString("pt-BR");
-
-        } finally {
-            atualizando = false;
-        }
-    }
-
-    atualizarPainel();
-    setInterval(atualizarPainel, 2000);
-</script>
+        atualizarPainel();
+        setInterval(atualizarPainel, 3000);
+    </script>
 
 </body>
 </html>
