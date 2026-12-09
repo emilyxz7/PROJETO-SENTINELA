@@ -281,6 +281,7 @@ textarea {
 </head>
 
 <body>
+
 <div class="container">
 
     <div class="topo">
@@ -348,7 +349,9 @@ textarea {
 </div>
 
 <script>
-const API_URL = "https://projeto-sentinela-1-792p.onrender.com";
+
+// IMPORTANTE: utiliza o mesmo servidor da página.
+const API_URL = "";
 
 let pacienteAtual = null;
 
@@ -368,8 +371,7 @@ async function carregarTriagens() {
         const resposta = await fetch(`${API_URL}/triagens`, {
             method: "GET",
             headers: { "Accept": "application/json" },
-            cache: "no-cache",
-            credentials: "include"
+            cache: "no-store"
         });
 
         if (!resposta.ok) {
@@ -382,7 +384,9 @@ async function carregarTriagens() {
             throw new Error("A API não retornou uma lista de triagens.");
         }
 
-        const fila = triagens.filter(t => t.status === "aguardando_medico");
+        const fila = triagens.filter(t =>
+            t.status === "aguardando_medico"
+        );
 
         if (fila.length === 0) {
             container.innerHTML = `
@@ -409,23 +413,34 @@ async function carregarTriagens() {
             };
 
             card.innerHTML = `
-                <h4>👤 ${escapeHTML(triagem.nome || "Paciente")}</h4>
-                <p><strong>Sintoma:</strong> ${escapeHTML(triagem.sintoma || "Não informado")}</p>
-                <p><strong>Temperatura:</strong> ${
-                    triagem.temperatura !== null && triagem.temperatura !== undefined
+                <h4>👤 ${escapeHTML(triagem.nome || triagem.paciente || "Paciente")}</h4>
+
+                <p><strong>Sintoma:</strong>
+                ${escapeHTML(triagem.sintoma || "Não informado")}</p>
+
+                <p><strong>Temperatura:</strong>
+                ${triagem.temperatura !== null && triagem.temperatura !== undefined
                     ? escapeHTML(triagem.temperatura) + " °C"
-                    : "Não informada"
-                }</p>
-                <p><strong>Alergia:</strong> ${escapeHTML(triagem.alergia || "Não informado")}</p>
-                <p><strong>Observação:</strong> ${escapeHTML(triagem.observacao || "Nenhuma")}</p>
-                <p><span class="risco risco-${risco}">${textoRisco[risco]}</span></p>
+                    : "Não informada"}</p>
+
+                <p><strong>Alergia:</strong>
+                ${escapeHTML(triagem.alergia || "Não informado")}</p>
+
+                <p><strong>Observação:</strong>
+                ${escapeHTML(triagem.observacao || "Nenhuma")}</p>
+
+                <p><span class="risco risco-${risco}">
+                ${textoRisco[risco]}</span></p>
             `;
 
             const botaoAtender = document.createElement("button");
             botaoAtender.className = "btn-atender";
             botaoAtender.type = "button";
             botaoAtender.textContent = "🩺 Atender paciente";
-            botaoAtender.addEventListener("click", () => selecionarPaciente(triagem));
+
+            botaoAtender.addEventListener("click", () => {
+                selecionarPaciente(triagem);
+            });
 
             card.appendChild(botaoAtender);
             container.appendChild(card);
@@ -433,6 +448,7 @@ async function carregarTriagens() {
 
     } catch (erro) {
         console.error("Erro ao carregar triagens:", erro);
+
         container.innerHTML = `
             <div class="mensagem-erro">
                 ❌ Não foi possível carregar a fila médica.<br><br>
@@ -453,10 +469,12 @@ function selecionarPaciente(triagem) {
 
     document.getElementById("pacienteSelecionado").innerHTML = `
         🩺 <strong>Paciente selecionado:</strong>
-        ${escapeHTML(triagem.nome || "Paciente")}
+        ${escapeHTML(triagem.nome || triagem.paciente || "Paciente")}
     `;
 
-    document.getElementById("paciente").value = triagem.nome || "";
+    document.getElementById("paciente").value =
+        triagem.nome || triagem.paciente || "";
+
     document.getElementById("diagnostico").value = "";
     document.getElementById("medicacao").value = "";
     document.getElementById("obs").value = "";
@@ -470,8 +488,7 @@ async function carregarMedicacoes() {
     try {
         const resposta = await fetch(`${API_URL}/lista-medicacoes`, {
             headers: { "Accept": "application/json" },
-            cache: "no-cache",
-            credentials: "include"
+            cache: "no-store"
         });
 
         if (!resposta.ok) {
@@ -495,7 +512,9 @@ async function carregarMedicacoes() {
 
     } catch (erro) {
         console.error("Erro nas medicações:", erro);
-        select.innerHTML = '<option value="">Não foi possível carregar as medicações</option>';
+
+        select.innerHTML =
+            '<option value="">Não foi possível carregar as medicações</option>';
     }
 }
 
@@ -516,6 +535,7 @@ async function salvarConsulta() {
     }
 
     const botao = document.getElementById("btnFinalizar");
+
     botao.disabled = true;
     botao.textContent = "⏳ Finalizando...";
 
@@ -526,37 +546,36 @@ async function salvarConsulta() {
                 "Content-Type": "application/json",
                 "Accept": "application/json"
             },
-            credentials: "include",
             body: JSON.stringify({
                 pacienteId: pacienteAtual.pacienteId || null,
                 triagemId: pacienteAtual.id,
-                paciente: pacienteAtual.nome,
+                paciente: pacienteAtual.nome || pacienteAtual.paciente,
                 diagnostico,
                 medicacao,
                 obs
             })
         });
 
-        const texto = await resposta.text();
-        let resultado = {};
+        const resultado = await resposta.json();
 
-        try {
-            resultado = texto ? JSON.parse(texto) : {};
-        } catch {
-            resultado = {};
-        }
-
-        if (!resposta.ok) {
-            throw new Error(resultado.mensagem || resultado.erro || `Erro HTTP ${resposta.status}`);
+        if (!resposta.ok || !resultado.sucesso) {
+            throw new Error(
+                resultado.mensagem || `Erro HTTP ${resposta.status}`
+            );
         }
 
         alert("✅ Consulta finalizada com sucesso!");
+
         limparConsulta();
         await carregarTriagens();
 
     } catch (erro) {
         console.error("Erro ao salvar consulta:", erro);
-        alert("❌ Não foi possível finalizar a consulta.\n\n" + erro.message);
+
+        alert(
+            "❌ Não foi possível finalizar a consulta.\n\n" +
+            erro.message
+        );
     } finally {
         botao.disabled = false;
         botao.textContent = "Finalizar consulta";
@@ -565,7 +584,10 @@ async function salvarConsulta() {
 
 function limparConsulta() {
     pacienteAtual = null;
-    document.getElementById("pacienteSelecionado").textContent = "Nenhum paciente selecionado.";
+
+    document.getElementById("pacienteSelecionado").textContent =
+        "Nenhum paciente selecionado.";
+
     document.getElementById("paciente").value = "";
     document.getElementById("diagnostico").value = "";
     document.getElementById("medicacao").value = "";
@@ -578,11 +600,14 @@ function sair() {
 
 function escapeHTML(valor) {
     if (valor === null || valor === undefined) return "";
+
     const div = document.createElement("div");
     div.textContent = String(valor);
+
     return div.innerHTML;
 }
 
+// Atualiza a fila automaticamente a cada 5 segundos.
 setInterval(carregarTriagens, 5000);
 
 document.addEventListener("keydown", function(event) {
@@ -595,24 +620,37 @@ document.addEventListener("keydown", function(event) {
     )).filter(el => el.offsetParent !== null);
 
     const indice = campos.indexOf(campo);
+
     if (indice === -1) return;
 
     if (event.key === "Enter") {
         if (campo.tagName === "TEXTAREA" || campo.tagName === "BUTTON") return;
+
         event.preventDefault();
-        if (campos[indice + 1]) campos[indice + 1].focus();
+
+        if (campos[indice + 1]) {
+            campos[indice + 1].focus();
+        }
     }
 
     if (event.key === "ArrowDown" && campo.tagName !== "SELECT") {
         event.preventDefault();
-        if (campos[indice + 1]) campos[indice + 1].focus();
+
+        if (campos[indice + 1]) {
+            campos[indice + 1].focus();
+        }
     }
 
     if (event.key === "ArrowUp" && campo.tagName !== "SELECT") {
         event.preventDefault();
-        if (campos[indice - 1]) campos[indice - 1].focus();
+
+        if (campos[indice - 1]) {
+            campos[indice - 1].focus();
+        }
     }
 });
+
 </script>
+
 </body>
 </html>
