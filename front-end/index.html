@@ -6,10 +6,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Sistema de Gestão em Saúde | Sentinela</title>
+    <title>Sentinela | Sistema de Gestão em Saúde</title>
 
     <style>
-        /* CONFIGURAÇÕES GERAIS */
+
+        /* =========================================
+           CONFIGURAÇÕES GERAIS
+        ========================================= */
 
         * {
             margin: 0;
@@ -18,235 +21,567 @@
         }
 
         :root {
-            --azul: #155EEF;
-            --azul-hover: #1049C7;
-            --azul-escuro: #102A56;
-            --azul-claro: #3B82F6;
-            --fundo: #F3F7FD;
-            --texto: #172B4D;
-            --cinza: #64748B;
-            --borda: #DCE6F2;
-            --branco: #FFFFFF;
+            --navy: #071A35;
+            --navy-light: #102C52;
+            --blue: #246BFD;
+            --blue-light: #4B8BFF;
+            --cyan: #38C6E8;
+            --background: #F3F6FB;
+            --white: #FFFFFF;
+            --text: #182B45;
+            --muted: #8390A4;
+            --border: #E5EAF2;
+            --green: #19A878;
         }
 
         body {
-            font-family: Arial, Helvetica, sans-serif;
             min-height: 100vh;
-            background: var(--fundo);
-            color: var(--texto);
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            overflow-x: hidden;
         }
 
-        /* CABEÇALHO */
-
-        header {
-            min-height: 82px;
-            background: white;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 5%;
-            box-shadow: 0 2px 15px rgba(15,35,70,.06);
+        button,
+        input {
+            font-family: inherit;
         }
 
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-        }
 
-        .logo img {
-            width: 52px;
-            height: 52px;
-            object-fit: contain;
-        }
+        /* =========================================
+           ESTRUTURA PRINCIPAL
+        ========================================= */
 
-        .logo h2 {
-            font-size: 19px;
-            color: var(--azul-escuro);
-        }
-
-        .logo small {
-            display: block;
-            margin-top: 4px;
-            color: var(--cinza);
-            font-size: 10px;
-            letter-spacing: 1px;
-        }
-
-        /* CONTEÚDO PRINCIPAL */
-
-        main {
-            min-height: calc(100vh - 112px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 45px 6%;
-        }
-
-        .conteudo {
-            width: 100%;
-            max-width: 1120px;
+        .pagina {
+            min-height: 100vh;
             display: grid;
-            grid-template-columns: 1.1fr .9fr;
-            align-items: center;
-            gap: 75px;
+            grid-template-columns: 1.08fr .92fr;
         }
 
-        /* APRESENTAÇÃO */
+
+        /* =========================================
+           PAINEL ESQUERDO
+        ========================================= */
+
+        .painel-esquerdo {
+            position: relative;
+            min-height: 100vh;
+            padding: 45px 8%;
+            overflow: hidden;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            background:
+                radial-gradient(
+                    circle at 85% 15%,
+                    rgba(56, 198, 232, .18),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 15% 85%,
+                    rgba(36, 107, 253, .24),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    145deg,
+                    #06152C,
+                    #0A2345 55%,
+                    #102F5B
+                );
+
+            color: white;
+        }
+
+        .painel-esquerdo::before {
+            content: "";
+            position: absolute;
+
+            width: 500px;
+            height: 500px;
+
+            right: -240px;
+            bottom: -220px;
+
+            border: 1px solid rgba(255,255,255,.09);
+            border-radius: 50%;
+
+            box-shadow:
+                0 0 0 45px rgba(255,255,255,.025),
+                0 0 0 90px rgba(255,255,255,.02);
+        }
+
+        .painel-esquerdo::after {
+            content: "";
+            position: absolute;
+
+            width: 350px;
+            height: 350px;
+
+            top: -200px;
+            left: -150px;
+
+            border: 1px solid rgba(255,255,255,.07);
+            border-radius: 50%;
+        }
+
+
+        /* =========================================
+           MARCA
+        ========================================= */
+
+        .marca {
+            position: relative;
+            z-index: 2;
+
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .marca img {
+            width: 59px;
+            height: 59px;
+            object-fit: contain;
+
+            padding: 5px;
+            border-radius: 15px;
+
+            background: rgba(255,255,255,.10);
+            border: 1px solid rgba(255,255,255,.13);
+        }
+
+        .marca h2 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: .2px;
+        }
+
+        .marca small {
+            display: block;
+            margin-top: 6px;
+
+            color: #8EAACB;
+            font-size: 10px;
+            letter-spacing: 2.5px;
+            font-weight: 700;
+        }
+
+
+        /* =========================================
+           APRESENTAÇÃO
+        ========================================= */
+
+        .apresentacao {
+            position: relative;
+            z-index: 2;
+
+            max-width: 540px;
+            margin: 60px 0;
+        }
 
         .etiqueta {
-            display: inline-block;
-            background: #E0EDFF;
-            color: var(--azul);
-            padding: 9px 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+
+            padding: 10px 15px;
+            margin-bottom: 30px;
+
+            background: rgba(36,107,253,.15);
+            border: 1px solid rgba(91,149,255,.28);
             border-radius: 30px;
+
+            color: #9DC1FF;
             font-size: 10px;
             font-weight: 800;
-            letter-spacing: 1px;
-            margin-bottom: 23px;
+            letter-spacing: 1.5px;
+        }
+
+        .etiqueta::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+
+            background: var(--cyan);
+            border-radius: 50%;
+
+            box-shadow: 0 0 12px var(--cyan);
         }
 
         .apresentacao h1 {
-            font-size: 43px;
-            line-height: 1.2;
-            color: var(--azul-escuro);
-            margin-bottom: 20px;
+            font-size: clamp(36px, 4.2vw, 57px);
+            line-height: 1.13;
+            letter-spacing: -2px;
+            font-weight: 800;
+
+            margin-bottom: 25px;
         }
 
         .apresentacao h1 span {
-            color: var(--azul);
+            display: block;
+
+            background: linear-gradient(
+                90deg,
+                #54A0FF,
+                #51D5E9
+            );
+
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .descricao {
-            color: #718293;
+            max-width: 440px;
+
+            color: #A9BAD0;
             font-size: 15px;
-            line-height: 1.8;
-            max-width: 470px;
-            margin-bottom: 27px;
+            line-height: 1.9;
         }
 
-        .informacao {
+
+        /* =========================================
+           ILUSTRAÇÃO VISUAL
+        ========================================= */
+
+        .elemento-visual {
+            position: relative;
+
+            width: 100%;
+            max-width: 420px;
+            height: 175px;
+
+            margin-top: 42px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .circulo-externo {
+            position: absolute;
+
+            width: 165px;
+            height: 165px;
+
+            border: 1px solid rgba(98,170,255,.25);
+            border-radius: 50%;
+
+            box-shadow:
+                0 0 0 20px rgba(98,170,255,.035),
+                0 0 0 40px rgba(98,170,255,.025);
+        }
+
+        .simbolo-saude {
+            position: relative;
+            z-index: 2;
+
+            width: 105px;
+            height: 105px;
+
+            display: grid;
+            place-items: center;
+
+            background: linear-gradient(
+                145deg,
+                #347EFF,
+                #1552D6
+            );
+
+            border: 1px solid rgba(255,255,255,.3);
+            border-radius: 29px;
+
+            color: white;
+            font-size: 67px;
+            font-weight: 300;
+
+            box-shadow:
+                0 20px 50px rgba(0,0,0,.25),
+                0 0 40px rgba(36,107,253,.3);
+        }
+
+        .mini-card {
+            position: absolute;
+
+            padding: 13px 16px;
+
             display: flex;
             align-items: center;
             gap: 10px;
-            color: var(--cinza);
-            font-size: 12px;
+
+            background: rgba(255,255,255,.10);
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 12px;
+
+            backdrop-filter: blur(12px);
+            font-size: 11px;
+            color: #E6F1FF;
         }
 
-        .informacao span {
-            color: #237A4B;
+        .mini-card span {
+            color: #55D9BB;
             font-size: 17px;
         }
 
-        /* PAINEL DE LOGIN */
-
-        .login-card {
-            position: relative;
-            width: 100%;
-            padding: 35px;
-            background: white;
-            border: 1px solid #E6EDF6;
-            border-radius: 20px;
-            box-shadow: 0 20px 50px rgba(16,42,86,.10);
-            overflow: hidden;
-        }
-
-        .login-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
+        .mini-card.card-1 {
             left: 0;
-            width: 100%;
-            height: 5px;
-            background: linear-gradient(
-                90deg,
-                #102A56,
-                #155EEF,
-                #38BDF8
-            );
+            top: 20px;
         }
 
-        .login-titulo {
-            margin-bottom: 27px;
+        .mini-card.card-2 {
+            right: 0;
+            bottom: 15px;
         }
 
-        .login-titulo h2 {
-            color: var(--azul-escuro);
-            font-size: 23px;
-            margin-bottom: 8px;
+
+        /* =========================================
+           RODAPÉ ESQUERDO
+        ========================================= */
+
+        .painel-footer {
+            position: relative;
+            z-index: 2;
+
+            padding-top: 22px;
+            border-top: 1px solid rgba(255,255,255,.12);
+
+            color: #829BB9;
+            font-size: 11px;
         }
 
-        .login-titulo p {
-            color: var(--cinza);
-            font-size: 13px;
-        }
 
-        /* CAMPOS */
+        /* =========================================
+           PAINEL DIREITO
+        ========================================= */
 
-        .campo {
+        .painel-direito {
+            min-height: 100vh;
+
             display: flex;
             flex-direction: column;
-            margin-bottom: 19px;
+            justify-content: center;
+            align-items: center;
+
+            padding: 55px 9%;
+
+            background:
+                radial-gradient(
+                    circle at 100% 0%,
+                    rgba(36,107,253,.06),
+                    transparent 35%
+                ),
+                #F7F9FC;
         }
 
-        label {
-            color: #263B5A;
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 9px;
-        }
 
-        input {
+        /* =========================================
+           LOGIN
+        ========================================= */
+
+        .login-container {
             width: 100%;
-            height: 52px;
-            padding: 0 14px;
-            background: #FFFFFF;
-            border: 1px solid var(--borda);
-            border-radius: 9px;
-            color: var(--texto);
-            font-family: inherit;
+            max-width: 430px;
+
+            animation: aparecer .7s ease;
+        }
+
+        .login-topo {
+            margin-bottom: 35px;
+        }
+
+        .login-topo small {
+            display: block;
+
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+
+            margin-bottom: 14px;
+        }
+
+        .login-topo h2 {
+            color: var(--navy);
+            font-size: 34px;
+            letter-spacing: -1px;
+
+            margin-bottom: 12px;
+        }
+
+        .login-topo p {
+            color: var(--muted);
             font-size: 14px;
+            line-height: 1.7;
+        }
+
+
+        /* =========================================
+           CARTÃO DE ACESSO
+        ========================================= */
+
+        .login-card {
+            width: 100%;
+
+            padding: 34px;
+
+            background: white;
+            border: 1px solid #E8EDF5;
+            border-radius: 19px;
+
+            box-shadow:
+                0 18px 50px rgba(19,48,87,.07),
+                0 3px 10px rgba(19,48,87,.025);
+        }
+
+        .acesso-titulo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding-bottom: 23px;
+            margin-bottom: 26px;
+
+            border-bottom: 1px solid #EEF1F6;
+        }
+
+        .icone-acesso {
+            width: 43px;
+            height: 43px;
+
+            display: grid;
+            place-items: center;
+
+            background: #EDF3FF;
+            border-radius: 12px;
+
+            color: var(--blue);
+            font-size: 21px;
+        }
+
+        .acesso-titulo h3 {
+            font-size: 15px;
+            color: var(--navy);
+        }
+
+        .acesso-titulo p {
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+
+        /* =========================================
+           CAMPOS
+        ========================================= */
+
+        .campo {
+            margin-bottom: 22px;
+        }
+
+        .campo label {
+            display: block;
+
+            margin-bottom: 10px;
+
+            color: #34445D;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .campo input {
+            width: 100%;
+            height: 54px;
+
+            padding: 0 16px;
+
+            background: #FAFBFD;
+            border: 1px solid #E1E7F0;
+            border-radius: 10px;
+
+            color: var(--text);
+            font-size: 13px;
+
             outline: none;
-            transition: .2s;
+
+            transition: .25s;
         }
 
-        input::placeholder {
-            color: #94A3B8;
+        .campo input::placeholder {
+            color: #A3ADBD;
         }
 
-        input:focus {
-            border-color: var(--azul);
-            box-shadow: 0 0 0 4px rgba(59,130,246,.12);
+        .campo input:hover {
+            border-color: #B7C9E7;
         }
 
-        /* BOTÃO ENTRAR */
+        .campo input:focus {
+            background: white;
+            border-color: var(--blue);
+
+            box-shadow:
+                0 0 0 4px rgba(36,107,253,.09);
+        }
+
+
+        /* =========================================
+           BOTÃO
+        ========================================= */
 
         #btnEntrar {
             width: 100%;
-            height: 53px;
-            margin-top: 5px;
-            border: none;
-            border-radius: 9px;
+            height: 55px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+
+            margin-top: 8px;
+
             background: linear-gradient(
-                135deg,
-                #3B82F6,
-                #155EEF
+                110deg,
+                #246BFD,
+                #1754DC
             );
+
+            border: none;
+            border-radius: 10px;
+
             color: white;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 800;
+
             cursor: pointer;
-            transition: .2s;
-            box-shadow: 0 6px 16px rgba(21,94,239,.20);
+
+            box-shadow:
+                0 8px 20px rgba(36,107,253,.19);
+
+            transition: .25s;
+        }
+
+        #btnEntrar::after {
+            content: "→";
+            font-size: 20px;
+            font-weight: 400;
+
+            transition: transform .25s;
         }
 
         #btnEntrar:hover {
-            background: linear-gradient(
-                135deg,
-                #2563EB,
-                #1049C7
-            );
             transform: translateY(-2px);
+
+            box-shadow:
+                0 12px 25px rgba(36,107,253,.28);
+        }
+
+        #btnEntrar:hover::after {
+            transform: translateX(5px);
+        }
+
+        #btnEntrar:active {
+            transform: scale(.99);
         }
 
         #btnEntrar:disabled {
@@ -255,137 +590,256 @@
             transform: none;
         }
 
-        /* MENSAGENS */
+
+        /* =========================================
+           MENSAGENS
+        ========================================= */
 
         #mensagem {
             display: none;
+
             width: 100%;
             margin-top: 17px;
-            padding: 13px;
+            padding: 13px 15px;
+
             border-radius: 9px;
-            font-size: 13px;
-            line-height: 1.5;
+
+            font-size: 12px;
+            line-height: 1.6;
         }
 
         #mensagem.erro {
             display: block;
-            background: #FFF0EF;
-            color: #9B1C15;
-            border: 1px solid #FFD0CC;
+
+            background: #FFF1F0;
+            border: 1px solid #FFD6D2;
+            color: #B42318;
         }
 
         #mensagem.sucesso {
             display: block;
-            background: #EAF8EF;
-            color: #17683D;
-            border: 1px solid #CBEBD6;
+
+            background: #EAF8F1;
+            border: 1px solid #C9EBDD;
+            color: #16805D;
         }
 
-        /* RODAPÉ DO LOGIN */
 
-        .login-footer {
+        /* =========================================
+           SEGURANÇA
+        ========================================= */
+
+        .seguranca {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 7px;
-            margin-top: 23px;
-            padding-top: 18px;
-            border-top: 1px solid #E8EEF6;
-            color: #94A3B8;
+            gap: 9px;
+
+            margin-top: 24px;
+
+            color: #9AA6B7;
             font-size: 11px;
         }
 
-        /* RODAPÉ DA PÁGINA */
+        .seguranca span {
+            color: var(--green);
+            font-size: 15px;
+        }
+
+
+        /* =========================================
+           RODAPÉ DIREITO
+        ========================================= */
 
         .rodape {
+            margin-top: 45px;
+
             text-align: center;
-            padding: 15px;
-            color: #94A3B8;
-            font-size: 11px;
+
+            color: #A2ADBC;
+            font-size: 10px;
+            line-height: 1.8;
         }
 
-        /* RESPONSIVIDADE */
 
-        @media (max-width: 850px) {
-            .conteudo {
-                grid-template-columns: 1fr;
-                gap: 35px;
-                max-width: 520px;
+        /* =========================================
+           ANIMAÇÃO
+        ========================================= */
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        /* =========================================
+           RESPONSIVIDADE
+        ========================================= */
+
+        @media (max-width: 1000px) {
+
+            .pagina {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .painel-esquerdo {
+                padding: 35px 7%;
+            }
+
+            .painel-direito {
+                padding: 40px 6%;
             }
 
             .apresentacao h1 {
-                font-size: 36px;
+                font-size: 39px;
             }
+
+            .mini-card {
+                font-size: 9px;
+                padding: 11px;
+            }
+
         }
 
-        @media (max-width: 500px) {
-            header {
-                min-height: 72px;
-                padding: 0 5%;
+
+        @media (max-width: 760px) {
+
+            .pagina {
+                grid-template-columns: 1fr;
             }
 
-            .logo img {
-                width: 43px;
-                height: 43px;
+            .painel-esquerdo {
+                min-height: auto;
+                padding: 28px 7% 35px;
             }
 
-            .logo h2 {
+            .marca img {
+                width: 48px;
+                height: 48px;
+            }
+
+            .marca h2 {
                 font-size: 15px;
             }
 
-            .logo small {
-                font-size: 8px;
-            }
-
-            main {
-                padding: 30px 17px;
+            .apresentacao {
+                margin: 45px 0 20px;
             }
 
             .apresentacao h1 {
-                font-size: 31px;
+                font-size: 39px;
             }
 
             .descricao {
                 font-size: 13px;
             }
 
-            .login-card {
-                padding: 27px 21px;
+            .elemento-visual {
+                height: 145px;
+                margin-top: 25px;
             }
 
-            .login-titulo h2 {
-                font-size: 21px;
+            .circulo-externo {
+                width: 125px;
+                height: 125px;
             }
+
+            .simbolo-saude {
+                width: 82px;
+                height: 82px;
+                font-size: 53px;
+                border-radius: 23px;
+            }
+
+            .painel-footer {
+                margin-top: 25px;
+            }
+
+            .painel-direito {
+                min-height: auto;
+                padding: 50px 7%;
+            }
+
+            .login-container {
+                max-width: 470px;
+            }
+
+            .login-topo h2 {
+                font-size: 30px;
+            }
+
         }
+
+
+        @media (max-width: 420px) {
+
+            .painel-esquerdo {
+                padding: 25px 6%;
+            }
+
+            .apresentacao h1 {
+                font-size: 34px;
+            }
+
+            .mini-card {
+                font-size: 8px;
+                padding: 9px;
+            }
+
+            .login-card {
+                padding: 25px 20px;
+            }
+
+            .login-topo h2 {
+                font-size: 27px;
+            }
+
+            .painel-direito {
+                padding: 40px 6%;
+            }
+
+        }
+
     </style>
+
 </head>
 
 <body>
 
-    <!-- CABEÇALHO -->
+    <div class="pagina">
 
-    <header>
-        <div class="logo">
+        <!-- =====================================
+             PAINEL DE APRESENTAÇÃO
+        ====================================== -->
 
-            <img
-                src="img/logo-sentinela.webp.png"
-                alt="Logo Sentinela"
-            >
+        <section class="painel-esquerdo">
 
-            <div>
-                <h2>Sistema de Gestão em Saúde</h2>
-                <small>PROJETO SENTINELA</small>
-            </div>
+            <!-- MARCA -->
 
-        </div>
-    </header>
+            <header class="marca">
 
+                <img
+                    src="img/logo-sentinela.webp.png"
+                    alt="Logo Projeto Sentinela"
+                >
 
-    <!-- CONTEÚDO PRINCIPAL -->
+                <div>
 
-    <main>
+                    <h2>Sistema de Gestão em Saúde</h2>
 
-        <section class="conteudo">
+                    <small>PROJETO SENTINELA</small>
+
+                </div>
+
+            </header>
+
 
             <!-- APRESENTAÇÃO -->
 
@@ -396,269 +850,372 @@
                 </span>
 
                 <h1>
-                    Cuidando de pessoas
-                    com <span>mais eficiência.</span>
+                    Tecnologia que transforma
+                    <span>o cuidado em saúde.</span>
                 </h1>
 
                 <p class="descricao">
-                    Uma plataforma integrada para organizar o
-                    atendimento, acompanhar a triagem, gerenciar
-                    consultas e facilitar o cuidado com cada paciente.
+
+                    Uma plataforma integrada para organizar
+                    atendimentos, acompanhar triagens, gerenciar
+                    consultas e proporcionar mais eficiência
+                    em cada etapa do cuidado com o paciente.
+
                 </p>
 
-                <div class="informacao">
-                    <span>✓</span>
-                    Sistema de acesso restrito aos profissionais.
+
+                <!-- ELEMENTO VISUAL -->
+
+                <div class="elemento-visual">
+
+                    <div class="circulo-externo"></div>
+
+                    <div class="simbolo-saude">
+                        +
+                    </div>
+
+                    <div class="mini-card card-1">
+
+                        <span>✓</span>
+
+                        Atendimento organizado
+
+                    </div>
+
+                    <div class="mini-card card-2">
+
+                        <span>✦</span>
+
+                        Gestão integrada
+
+                    </div>
+
                 </div>
 
             </div>
 
 
-            <!-- LOGIN -->
+            <!-- RODAPÉ -->
 
-            <section class="login-card">
+            <footer class="painel-footer">
 
-                <div class="login-titulo">
+                © 2026 Projeto Sentinela.
+                Sistema de Gestão em Saúde.
 
-                    <h2>Acessar plataforma</h2>
+            </footer>
+
+        </section>
+
+
+        <!-- =====================================
+             PAINEL DE LOGIN
+        ====================================== -->
+
+        <main class="painel-direito">
+
+            <div class="login-container">
+
+                <!-- TÍTULO -->
+
+                <div class="login-topo">
+
+                    <small>ÁREA RESTRITA</small>
+
+                    <h2>Bem-vindo!</h2>
 
                     <p>
-                        Informe seu usuário e sua senha para continuar.
+                        Acesse sua conta para continuar
+                        utilizando a plataforma.
                     </p>
 
                 </div>
 
 
-                <form id="loginForm">
+                <!-- CARTÃO -->
 
-                    <!-- USUÁRIO -->
+                <section class="login-card">
 
-                    <div class="campo">
+                    <div class="acesso-titulo">
 
-                        <label for="usuario">
-                            Usuário
-                        </label>
+                        <div class="icone-acesso">
+                            ◈
+                        </div>
 
-                        <input
-                            type="text"
-                            id="usuario"
-                            name="usuario"
-                            placeholder="Digite seu usuário"
-                            autocomplete="username"
-                            autocapitalize="none"
-                            spellcheck="false"
-                            required
-                        >
+                        <div>
+
+                            <h3>Acessar sistema</h3>
+
+                            <p>Entre com suas credenciais.</p>
+
+                        </div>
 
                     </div>
 
 
-                    <!-- SENHA -->
+                    <!-- FORMULÁRIO -->
 
-                    <div class="campo">
+                    <form id="loginForm">
 
-                        <label for="senha">
-                            Senha
-                        </label>
+                        <!-- USUÁRIO -->
 
-                        <input
-                            type="password"
-                            id="senha"
-                            name="senha"
-                            placeholder="Digite sua senha"
-                            autocomplete="current-password"
-                            required
+                        <div class="campo">
+
+                            <label for="usuario">
+                                Usuário
+                            </label>
+
+                            <input
+                                type="text"
+                                id="usuario"
+                                name="usuario"
+                                placeholder="Digite seu usuário"
+                                autocomplete="username"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- SENHA -->
+
+                        <div class="campo">
+
+                            <label for="senha">
+                                Senha
+                            </label>
+
+                            <input
+                                type="password"
+                                id="senha"
+                                name="senha"
+                                placeholder="Digite sua senha"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- BOTÃO -->
+
+                        <button
+                            type="submit"
+                            id="btnEntrar"
                         >
+                            Entrar na plataforma
+                        </button>
+
+                    </form>
+
+
+                    <!-- MENSAGEM -->
+
+                    <div id="mensagem"></div>
+
+
+                    <!-- SEGURANÇA -->
+
+                    <div class="seguranca">
+
+                        <span>✓</span>
+
+                        Ambiente de acesso restrito e seguro.
 
                     </div>
 
-
-                    <!-- BOTÃO -->
-
-                    <button
-                        type="submit"
-                        id="btnEntrar"
-                    >
-                        Entrar
-                    </button>
-
-                </form>
+                </section>
 
 
-                <!-- MENSAGEM -->
+                <!-- RODAPÉ -->
 
-                <div
-                    id="mensagem"
-                    role="alert"
-                    aria-live="polite"
-                ></div>
+                <footer class="rodape">
 
+                    Sistema de Gestão em Saúde
 
-                <div class="login-footer">
-                    <span>🔒</span>
-                    Acesso seguro ao sistema hospitalar
-                </div>
+                    <br>
 
-            </section>
+                    Desenvolvido pelo Projeto Sentinela
 
-        </section>
+                </footer>
 
-    </main>
+            </div>
+
+        </main>
+
+    </div>
 
 
-    <!-- RODAPÉ -->
-
-    <footer class="rodape">
-        Sistema de Gestão em Saúde — Projeto Sentinela
-    </footer>
-
-
-    <!-- JAVASCRIPT — LOGIN -->
+    <!-- =========================================
+         JAVASCRIPT — AUTENTICAÇÃO
+    ========================================= -->
 
     <script>
 
-        const formulario = document.getElementById("loginForm");
-        const usuarioInput = document.getElementById("usuario");
-        const senhaInput = document.getElementById("senha");
-        const mensagem = document.getElementById("mensagem");
-        const botao = document.getElementById("btnEntrar");
+        const formulario =
+            document.getElementById("loginForm");
+
+        const usuarioInput =
+            document.getElementById("usuario");
+
+        const senhaInput =
+            document.getElementById("senha");
+
+        const mensagem =
+            document.getElementById("mensagem");
+
+        const botao =
+            document.getElementById("btnEntrar");
 
 
-        /* EXIBIR MENSAGEM */
+        /* =====================================
+           ENVIO DO FORMULÁRIO
+        ===================================== */
 
-        function mostrarMensagem(texto, tipo) {
+        formulario.addEventListener(
+            "submit",
+            function(event) {
 
-            mensagem.textContent = texto;
-            mensagem.className = tipo;
+                event.preventDefault();
 
-        }
+                login();
 
-
-        /* ENVIO DO FORMULÁRIO */
-
-        formulario.addEventListener("submit", async function(event) {
-
-            event.preventDefault();
-
-            await login();
-
-        });
+            }
+        );
 
 
-        /* FUNÇÃO DE LOGIN */
+        /* =====================================
+           FUNÇÃO DE LOGIN
+        ===================================== */
 
         async function login() {
 
-            const usuario = usuarioInput.value.trim();
-            const senha = senhaInput.value;
+            const usuario =
+                usuarioInput.value.trim();
+
+            const senha =
+                senhaInput.value.trim();
+
 
             mensagem.textContent = "";
             mensagem.className = "";
 
 
-            /* VALIDAR USUÁRIO */
+            /* VALIDAÇÃO DO USUÁRIO */
 
             if (!usuario) {
 
-                mostrarMensagem(
-                    "Digite seu usuário.",
-                    "erro"
-                );
+                mensagem.textContent =
+                    "Digite seu usuário.";
+
+                mensagem.className = "erro";
 
                 usuarioInput.focus();
+
                 return;
 
             }
 
 
-            /* VALIDAR SENHA */
+            /* VALIDAÇÃO DA SENHA */
 
-            if (!senha.trim()) {
+            if (!senha) {
 
-                mostrarMensagem(
-                    "Informe sua senha.",
-                    "erro"
-                );
+                mensagem.textContent =
+                    "Informe sua senha.";
+
+                mensagem.className = "erro";
 
                 senhaInput.focus();
+
                 return;
 
             }
 
 
-            /* DESABILITAR BOTÃO */
+            /* ESTADO DO BOTÃO */
 
             botao.disabled = true;
-            botao.textContent = "Entrando...";
+
+            botao.textContent = "Verificando acesso...";
 
 
             try {
 
-                /* ENVIAR DADOS AO SERVIDOR */
+                /* ENVIO AO SERVIDOR */
 
                 const response = await fetch("/login", {
 
                     method: "POST",
 
                     headers: {
+
                         "Content-Type": "application/json"
+
                     },
 
                     body: JSON.stringify({
+
                         usuario: usuario,
+
                         senha: senha
+
                     })
 
                 });
 
 
-                /* LER RESPOSTA */
-
-                let data;
-
-                try {
-
-                    data = await response.json();
-
-                } catch {
-
-                    throw new Error(
-                        "O servidor retornou uma resposta inválida."
-                    );
-
-                }
+                const data =
+                    await response.json();
 
 
-                /* VERIFICAR ERRO */
+                /* VERIFICAÇÃO DE ERRO */
 
                 if (!response.ok) {
 
                     throw new Error(
+
                         data.erro ||
-                        data.mensagem ||
                         "Usuário ou senha inválidos."
+
                     );
 
                 }
 
 
-                /* IDENTIFICAR TIPO DE USUÁRIO */
+                /* IDENTIFICAÇÃO DO USUÁRIO */
 
-                const tipo = data.usuario?.tipo;
+                const tipo =
+                    data.usuario &&
+                    data.usuario.tipo;
 
 
                 /* REDIRECIONAMENTO */
 
-                const paginas = {
-                    atendimento: "atendimento.html",
-                    triagem: "triagem.html",
-                    medico: "medico.html"
-                };
+                if (tipo === "triagem") {
+
+                    window.location.href =
+                        "triagem.html";
+
+                    return;
+
+                }
 
 
-                if (tipo && paginas[tipo]) {
+                if (tipo === "medico") {
 
-                    window.location.href = paginas[tipo];
+                    window.location.href =
+                        "medico.html";
+
+                    return;
+
+                }
+
+
+                if (tipo === "atendimento") {
+
+                    window.location.href =
+                        "atendimento.html";
+
                     return;
 
                 }
@@ -666,31 +1223,53 @@
 
                 /* TIPO NÃO RECONHECIDO */
 
-                mostrarMensagem(
-                    "Tipo de usuário não reconhecido.",
-                    "erro"
-                );
+                mensagem.textContent =
+                    "Tipo de usuário não reconhecido.";
+
+                mensagem.className = "erro";
 
 
             } catch (error) {
 
-                console.error("Erro no login:", error);
+                console.error(error);
 
-                mostrarMensagem(
+                mensagem.textContent =
                     error.message ||
-                    "Não foi possível realizar o login.",
-                    "erro"
-                );
+                    "Não foi possível realizar o login.";
+
+                mensagem.className = "erro";
 
 
             } finally {
 
                 botao.disabled = false;
-                botao.textContent = "Entrar";
+
+                botao.textContent =
+                    "Entrar na plataforma";
 
             }
 
         }
+
+
+        /* =====================================
+           NAVEGAÇÃO PELO TECLADO
+        ===================================== */
+
+        senhaInput.addEventListener(
+            "keydown",
+            function(event) {
+
+                if (event.key === "Enter") {
+
+                    event.preventDefault();
+
+                    formulario.requestSubmit();
+
+                }
+
+            }
+        );
 
     </script>
 
