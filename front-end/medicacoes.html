@@ -1,228 +1,375 @@
+
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta charset="UTF-8">
+    <title>Consultas | Sentinela</title>
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
+    <link rel="stylesheet" href="css/style.css">
 
-  <title>Consultas</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-  <link
-    rel="stylesheet"
-    href="css/style.css"
-  >
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            background: #f1f6fc;
+            color: #173b60;
+            font-family: Arial, sans-serif;
+        }
 
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: auto;
+            padding: 28px;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(7, 59, 120, .08);
+        }
+
+        .topo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .topo h2 {
+            margin: 0;
+            color: #073b78;
+            font-size: 27px;
+        }
+
+        .subtitulo {
+            margin-top: 8px;
+            color: #71849a;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #dce8f5;
+            margin: 25px 0;
+        }
+
+        .btn-secundario {
+            border: 1px solid #c8def5;
+            border-radius: 9px;
+            padding: 12px 18px;
+            background: #eaf4ff;
+            color: #073b78;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-secundario:hover {
+            background: #d9ebff;
+            transform: translateY(-2px);
+        }
+
+        .card-consulta {
+            background: #ffffff;
+            border: 1px solid #dce8f5;
+            border-left: 5px solid #0878c9;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 14px rgba(7, 59, 120, .05);
+        }
+
+        .card-consulta h3 {
+            margin: 0 0 16px;
+            color: #073b78;
+            font-size: 19px;
+        }
+
+        .card-consulta p {
+            margin: 10px 0;
+            color: #526b85;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .card-consulta strong {
+            color: #173b60;
+        }
+
+        .data-consulta {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 7px 11px;
+            background: #eaf4ff;
+            color: #0754a0;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+        .vazio, .erro-texto, .carregando {
+            padding: 22px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .vazio {
+            background: #eaf4ff;
+            border: 1px solid #c8def5;
+            color: #0754a0;
+        }
+
+        .erro-texto {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+        }
+
+        .carregando {
+            color: #71849a;
+        }
+
+        .resumo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .contador {
+            padding: 9px 14px;
+            background: #eaf4ff;
+            color: #0754a0;
+            border-radius: 9px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                padding: 18px;
+            }
+
+            .topo h2 {
+                font-size: 23px;
+            }
+
+            .btn-secundario {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="container">
+    <div class="container">
 
-  <div class="topo">
+        <div class="topo">
 
-    <div>
+            <div>
+                <h2>💊 Consultas realizadas</h2>
 
-      <h2>💊 Consultas realizadas</h2>
+                <p class="subtitulo">
+                    Histórico de atendimentos médicos
+                </p>
+            </div>
 
-      <p class="subtitulo">
-        Histórico de atendimentos médicos
-      </p>
+            <button
+                class="btn-secundario"
+                type="button"
+                onclick="location.href='index.html'"
+            >
+                ← Sair
+            </button>
+
+        </div>
+
+        <hr>
+
+        <div class="resumo">
+            <h3>📋 Histórico de consultas</h3>
+
+            <span class="contador" id="contador">
+                Carregando...
+            </span>
+        </div>
+
+        <div id="consultas">
+            <div class="carregando">
+                🔄 Carregando consultas...
+            </div>
+        </div>
 
     </div>
 
-    <button
-      class="btn-secundario"
-      onclick="location.href='index.html'"
-    >
-      Sair
-    </button>
+    <script>
 
-  </div>
+        async function carregar() {
 
-  <hr>
+            const div = document.getElementById("consultas");
+            const contador = document.getElementById("contador");
 
-  <div id="consultas">
-    Carregando...
-  </div>
+            div.innerHTML = `
+                <div class="carregando">
+                    🔄 Atualizando histórico...
+                </div>
+            `;
 
-</div>
+            try {
 
-<script>
+                const resposta = await fetch("/medicacoes", {
+                    method: "GET",
+                    headers: {
+                        "Accept": "application/json"
+                    },
+                    cache: "no-cache",
+                    credentials: "include"
+                });
 
-function carregar() {
+                if (!resposta.ok) {
+                    throw new Error(`Erro HTTP ${resposta.status}`);
+                }
 
-  fetch("/medicacoes")
+                const data = await resposta.json();
 
-    .then(r => r.json())
+                if (!Array.isArray(data)) {
+                    throw new Error("A API retornou dados inválidos.");
+                }
 
-    .then(data => {
+                contador.textContent =
+                    `${data.length} consulta(s)`;
 
-      const div =
-        document.getElementById(
-          "consultas"
-        );
+                if (data.length === 0) {
 
-      if (!data.length) {
+                    div.innerHTML = `
+                        <div class="vazio">
+                            🟢 Nenhuma consulta realizada até o momento.
+                        </div>
+                    `;
 
-        div.innerHTML =
-          `<p class="vazio">
-            Nenhuma consulta realizada.
-          </p>`;
+                    return;
+                }
 
-        return;
-      }
+                div.innerHTML = "";
 
-      div.innerHTML = "";
+                [...data].reverse().forEach(consulta => {
 
-      [...data]
-        .reverse()
-        .forEach(consulta => {
+                    const card = document.createElement("div");
 
-          const card =
-            document.createElement(
-              "div"
-            );
+                    card.className = "card-consulta";
 
-          card.className =
-            "card";
+                    const dataConsulta = consulta.createdAt
+                        ? new Date(consulta.createdAt)
+                        : null;
 
-          card.innerHTML = `
+                    const dataFormatada =
+                        dataConsulta && !isNaN(dataConsulta.getTime())
+                        ? dataConsulta.toLocaleString("pt-BR")
+                        : "Data não informada";
 
-            <h3>
-              ${escapeHTML(
-                consulta.paciente
-              )}
-            </h3>
+                    card.innerHTML = `
 
-            <p>
-              <b>Diagnóstico:</b>
-              ${escapeHTML(
-                consulta.diagnostico
-              )}
-            </p>
+                        <h3>
+                            👤 ${escapeHTML(consulta.paciente || "Paciente não identificado")}
+                        </h3>
 
-            <p>
-              <b>Medicação:</b>
-              ${escapeHTML(
-                consulta.medicacao
-              )}
-            </p>
+                        <p>
+                            <strong>Diagnóstico:</strong>
+                            ${escapeHTML(consulta.diagnostico || "Não informado")}
+                        </p>
 
-            <p>
-              <b>Observações:</b>
-              ${escapeHTML(
-                consulta.obs ||
-                "Nenhuma"
-              )}
-            </p>
+                        <p>
+                            <strong>Medicação:</strong>
+                            ${escapeHTML(consulta.medicacao || "Nenhuma")}
+                        </p>
 
-            <small>
-              ${new Date(
-                consulta.createdAt
-              ).toLocaleString("pt-BR")}
-            </small>
+                        <p>
+                            <strong>Observações:</strong>
+                            ${escapeHTML(consulta.obs || "Nenhuma")}
+                        </p>
 
-          `;
+                        <span class="data-consulta">
+                            📅 ${escapeHTML(dataFormatada)}
+                        </span>
 
-          div.appendChild(card);
+                    `;
+
+                    div.appendChild(card);
+
+                });
+
+            } catch (error) {
+
+                console.error("Erro ao carregar consultas:", error);
+
+                contador.textContent = "Erro ao carregar";
+
+                div.innerHTML = `
+                    <div class="erro-texto">
+                        ❌ Não foi possível carregar as consultas.<br><br>
+                        ${escapeHTML(error.message)}
+                    </div>
+                `;
+
+            }
+        }
+
+        function escapeHTML(valor) {
+
+            if (valor === null || valor === undefined) {
+                return "";
+            }
+
+            return String(valor)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+
+        }
+
+        carregar();
+
+        // Navegação pelo teclado
+        document.addEventListener("keydown", function(event) {
+
+            if (event.ctrlKey || event.altKey || event.metaKey) {
+                return;
+            }
+
+            const campos = Array.from(
+                document.querySelectorAll(
+                    'input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled])'
+                )
+            ).filter(el => el.offsetParent !== null);
+
+            const indice = campos.indexOf(event.target);
+
+            if (indice === -1) return;
+
+            if (event.key === "Enter" && event.target.tagName !== "BUTTON") {
+                event.preventDefault();
+
+                if (campos[indice + 1]) {
+                    campos[indice + 1].focus();
+                }
+            }
 
         });
 
-    })
-
-    .catch(error => {
-
-      document.getElementById(
-        "consultas"
-      ).innerHTML =
-        `<p class="erro-texto">
-          ❌ Erro ao carregar consultas.
-        </p>`;
-
-    });
-}
-
-function escapeHTML(valor) {
-
-  return String(valor || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
-}
-
-carregar();
-
-  
-/* =========================================================
-   NAVEGAÇÃO AUTOMÁTICA PELO TECLADO
-   SISTEMA SENTINELA
-   ========================================================= */
-
-document.addEventListener("keydown", function(event) {
-
-    const campo = event.target;
-
-    if (event.ctrlKey || event.altKey || event.metaKey) return;
-
-    const campos = Array.from(
-        document.querySelectorAll(
-            'input:not([type="hidden"]):not([readonly]):not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled])'
-        )
-    ).filter(el => el.offsetParent !== null);
-
-    const indice = campos.indexOf(campo);
-
-    if (indice === -1) return;
-
-    // Enter avança para o próximo campo
-    if (event.key === "Enter") {
-
-        if (campo.tagName === "TEXTAREA") return;
-
-        if (campo.tagName === "BUTTON") return;
-
-        event.preventDefault();
-
-        if (campos[indice + 1]) {
-            campos[indice + 1].focus();
-        }
-
-    }
-
-    // Seta para baixo avança
-    if (event.key === "ArrowDown" &&
-        campo.tagName !== "SELECT") {
-
-        event.preventDefault();
-
-        if (campos[indice + 1]) {
-            campos[indice + 1].focus();
-        }
-
-    }
-
-    // Seta para cima retorna
-    if (event.key === "ArrowUp" &&
-        campo.tagName !== "SELECT") {
-
-        event.preventDefault();
-
-        if (campos[indice - 1]) {
-            campos[indice - 1].focus();
-        }
-
-    }
-
-});
-
-</script>
+    </script>
 
 </body>
 </html>
