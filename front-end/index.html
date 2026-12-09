@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Sistema de Gestão Clínica</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+</head>
+
+<body class="login-page">
+
+    <main class="login-wrapper">
+
+        <section class="login-card">
+
+            <!-- LOGO -->
+
+            <div class="logo">
+                <img
+                    src="img/logo-sentinela.webp.png"
+                    alt="Logo Sistema Sentinela"
+                >
+            </div>
+
+            <!-- TÍTULO -->
+
+            <h1>
+                Sistema de Gestão Clínica
+            </h1>
+
+            <p class="subtitulo">
+                Acesso ao sistema hospitalar
+            </p>
+
+            <!-- FORMULÁRIO -->
+
+            <form id="loginForm">
+
+                <!-- SELEÇÃO DE USUÁRIO -->
+
+                <div class="usuarios-disponiveis">
+
+                    <span>Selecione o usuário:</span>
+
+                    <input
+                        type="hidden"
+                        id="usuario"
+                    >
+
+                    <div class="lista-usuarios">
+
+                        <button
+                            type="button"
+                            onclick="selecionarUsuario('atendimento', this)"
+                        >
+                            Atendimento
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="selecionarUsuario('triagem', this)"
+                        >
+                            Triagem
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="selecionarUsuario('medico', this)"
+                        >
+                            Médico
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- SENHA -->
+
+                <div class="campo">
+
+                    <label for="senha">
+                        Senha
+                    </label>
+
+                    <input
+                        id="senha"
+                        type="password"
+                        placeholder="Digite sua senha"
+                        autocomplete="current-password"
+                    >
+
+                </div>
+
+                <!-- BOTÃO ENTRAR -->
+
+                <button
+                    type="submit"
+                    id="btnEntrar"
+                >
+                    Entrar
+                </button>
+
+            </form>
+
+            <!-- MENSAGEM -->
+
+            <div id="mensagem"></div>
+
+        </section>
+
+    </main>
+
+    <!-- LOGIN -->
+
+    <script>
+
+        const formulario =
+            document.getElementById("loginForm");
+
+        const usuarioInput =
+            document.getElementById("usuario");
+
+        const senhaInput =
+            document.getElementById("senha");
+
+        const mensagem =
+            document.getElementById("mensagem");
+
+        const botao =
+            document.getElementById("btnEntrar");
+
+
+        /* =================================================
+           SELEÇÃO DE USUÁRIO
+           ================================================= */
+
+        function selecionarUsuario(nome, botaoSelecionado) {
+
+            usuarioInput.value = nome;
+
+            document.querySelectorAll(
+                ".lista-usuarios button"
+            ).forEach(botao => {
+
+                botao.classList.remove("selecionado");
+
+            });
+
+            botaoSelecionado.classList.add("selecionado");
+
+            mensagem.textContent = "";
+            mensagem.className = "";
+
+            senhaInput.focus();
+
+        }
+
+
+        /* =================================================
+           ENVIO DO FORMULÁRIO
+           ================================================= */
+
+        formulario.addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+
+                login();
+
+            }
+        );
+
+
+        /* =================================================
+           FUNÇÃO DE LOGIN
+           ================================================= */
+
+        async function login() {
+
+            const usuario =
+                usuarioInput.value.trim();
+
+            const senha =
+                senhaInput.value.trim();
+
+
+            mensagem.textContent = "";
+            mensagem.className = "";
+
+
+            /* VALIDAÇÃO */
+
+            if (!usuario) {
+
+                mensagem.textContent =
+                    "Selecione um usuário.";
+
+                mensagem.className = "erro";
+
+                return;
+            }
+
+            if (!senha) {
+
+                mensagem.textContent =
+                    "Informe sua senha.";
+
+                mensagem.className = "erro";
+
+                senhaInput.focus();
+
+                return;
+            }
+
+
+            /* ESTADO DO BOTÃO */
+
+            botao.disabled = true;
+
+            botao.textContent =
+                "Entrando...";
+
+
+            try {
+
+                /* ENVIO AO SERVIDOR */
+
+                const response = await fetch("/login", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        usuario: usuario,
+
+                        senha: senha
+
+                    })
+
+                });
+
+
+                const data =
+                    await response.json();
+
+
+                /* VERIFICAÇÃO DE ERRO */
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.erro ||
+                        "Usuário ou senha inválidos."
+                    );
+
+                }
+
+
+                /* TIPO DE USUÁRIO */
+
+                const tipo =
+                    data.usuario &&
+                    data.usuario.tipo;
+
+
+                /* REDIRECIONAMENTO */
+
+                if (tipo === "triagem") {
+
+                    window.location.href =
+                        "triagem.html";
+
+                    return;
+
+                }
+
+                if (tipo === "medico") {
+
+                    window.location.href =
+                        "medico.html";
+
+                    return;
+
+                }
+
+                if (tipo === "atendimento") {
+
+                    window.location.href =
+                        "atendimento.html";
+
+                    return;
+
+                }
+
+
+                /* TIPO NÃO RECONHECIDO */
+
+                mensagem.textContent =
+                    "Tipo de usuário não reconhecido.";
+
+                mensagem.className = "erro";
+
+
+            } catch (error) {
+
+                console.error(error);
+
+                mensagem.textContent =
+                    error.message ||
+                    "Não foi possível realizar o login.";
+
+                mensagem.className = "erro";
+
+
+            } finally {
+
+                botao.disabled = false;
+
+                botao.textContent =
+                    "Entrar";
+
+            }
+
+        }
+
+
+        /* =================================================
+           NAVEGAÇÃO PELO TECLADO
+           ================================================= */
+
+        senhaInput.addEventListener(
+            "keydown",
+            function (event) {
+
+                if (event.key === "Enter") {
+
+                    event.preventDefault();
+
+                    formulario.requestSubmit();
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

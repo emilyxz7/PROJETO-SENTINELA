@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Atendimento | Sistema Sentinela</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .topo-identidade {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .logo-sentinela {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+            filter: drop-shadow(0 5px 12px rgba(0,0,0,0.25));
+        }
+
+        @media (max-width: 480px) {
+            .topo-identidade {
+                gap: 12px;
+            }
+
+            .logo-sentinela {
+                width: 65px;
+                height: 65px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="topo">
+
+        <div class="topo-identidade">
+
+            <img
+                src="img/logo-sentinela.webp.png"
+                alt="Logo Sistema Sentinela"
+                class="logo-sentinela"
+            >
+
+            <div>
+                <h2>Cadastro de Paciente</h2>
+
+                <p class="subtitulo">
+                    Cadastre o paciente para iniciar o fluxo hospitalar.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="acoes">
+            <a href="index.html" class="btn btn-secundario">
+                Sair
+            </a>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <div class="form-grid">
+
+        <div class="campo campo-full">
+            <label for="nome">Nome completo</label>
+
+            <input
+                type="text"
+                id="nome"
+                placeholder="Digite o nome completo"
+                autocomplete="name"
+                maxlength="150"
+            >
+        </div>
+
+        <div class="campo">
+            <label for="cpf">CPF</label>
+
+            <input
+                type="text"
+                id="cpf"
+                placeholder="000.000.000-00"
+                maxlength="14"
+                inputmode="numeric"
+            >
+        </div>
+
+        <div class="campo">
+            <label for="tipo">Tipo de atendimento</label>
+
+            <select id="tipo">
+                <option value="Convenio">Convênio</option>
+                <option value="Particular">Particular</option>
+            </select>
+        </div>
+
+    </div>
+
+    <button
+        type="button"
+        class="btn-principal"
+        id="btnCadastrar"
+        onclick="cadastrar()"
+    >
+        Cadastrar paciente
+    </button>
+
+    <div id="mensagem"></div>
+
+</div>
+
+<script>
+
+const API_URL = "https://projeto-sentinela-1-792p.onrender.com";
+
+document.getElementById("cpf").addEventListener("input", function () {
+
+    let valor = this.value.replace(/\D/g, "").slice(0, 11);
+
+    if (valor.length > 9) {
+        valor = valor.replace(
+            /^(\d{3})(\d{3})(\d{3})(\d{0,2})/,
+            "$1.$2.$3-$4"
+        );
+    } else if (valor.length > 6) {
+        valor = valor.replace(
+            /^(\d{3})(\d{3})(\d{0,3})/,
+            "$1.$2.$3"
+        );
+    } else if (valor.length > 3) {
+        valor = valor.replace(
+            /^(\d{3})(\d{0,3})/,
+            "$1.$2"
+        );
+    }
+
+    this.value = valor;
+});
+
+async function cadastrar() {
+
+    const nome = document.getElementById("nome").value.trim();
+    const cpf = document.getElementById("cpf").value.trim();
+    const tipo = document.getElementById("tipo").value;
+
+    const botao = document.getElementById("btnCadastrar");
+
+    if (!nome) {
+        mostrarMensagem("Digite o nome do paciente.", "erro");
+        document.getElementById("nome").focus();
+        return;
+    }
+
+    if (cpf && cpf.replace(/\D/g, "").length !== 11) {
+        mostrarMensagem("Informe um CPF com 11 números ou deixe o campo vazio.", "erro");
+        document.getElementById("cpf").focus();
+        return;
+    }
+
+    botao.disabled = true;
+    botao.textContent = "⏳ Cadastrando...";
+
+    try {
+
+        const resposta = await fetch(`${API_URL}/atendimento`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify({
+                nome,
+                cpf,
+                tipo
+            })
+        });
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok) {
+            throw new Error(dados.erro || `Erro HTTP ${resposta.status}`);
+        }
+
+        mostrarMensagem(
+            "✅ Paciente cadastrado e enviado para a triagem.",
+            "sucesso"
+        );
+
+        document.getElementById("nome").value = "";
+        document.getElementById("cpf").value = "";
+        document.getElementById("tipo").value = "Convenio";
+
+        document.getElementById("nome").focus();
+
+    } catch (erro) {
+
+        console.error("Erro ao cadastrar:", erro);
+
+        mostrarMensagem("❌ " + erro.message, "erro");
+
+    } finally {
+
+        botao.disabled = false;
+        botao.textContent = "Cadastrar paciente";
+
+    }
+}
+
+function mostrarMensagem(texto, tipo) {
+
+    const mensagem = document.getElementById("mensagem");
+
+    mensagem.textContent = texto;
+    mensagem.className = tipo;
+    mensagem.style.display = "block";
+
+}
+
+    
+/* =========================================================
+   NAVEGAÇÃO AUTOMÁTICA PELO TECLADO
+   SISTEMA SENTINELA
+   ========================================================= */
+
+document.addEventListener("keydown", function(event) {
+
+    const campo = event.target;
+
+    if (event.ctrlKey || event.altKey || event.metaKey) return;
+
+    const campos = Array.from(
+        document.querySelectorAll(
+            'input:not([type="hidden"]):not([readonly]):not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled])'
+        )
+    ).filter(el => el.offsetParent !== null);
+
+    const indice = campos.indexOf(campo);
+
+    if (indice === -1) return;
+
+    // Enter avança para o próximo campo
+    if (event.key === "Enter") {
+
+        if (campo.tagName === "TEXTAREA") return;
+
+        if (campo.tagName === "BUTTON") return;
+
+        event.preventDefault();
+
+        if (campos[indice + 1]) {
+            campos[indice + 1].focus();
+        }
+
+    }
+
+    // Seta para baixo avança
+    if (event.key === "ArrowDown" &&
+        campo.tagName !== "SELECT") {
+
+        event.preventDefault();
+
+        if (campos[indice + 1]) {
+            campos[indice + 1].focus();
+        }
+
+    }
+
+    // Seta para cima retorna
+    if (event.key === "ArrowUp" &&
+        campo.tagName !== "SELECT") {
+
+        event.preventDefault();
+
+        if (campos[indice - 1]) {
+            campos[indice - 1].focus();
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
