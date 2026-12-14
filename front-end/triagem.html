@@ -30,15 +30,8 @@
             flex-wrap: wrap;
         }
 
-        header h1 {
-            font-size: 23px;
-        }
-
-        header p {
-            margin-top: 5px;
-            font-size: 13px;
-            opacity: .9;
-        }
+        header h1 { font-size: 23px; }
+        header p { margin-top: 5px; font-size: 13px; }
 
         .sair {
             color: white;
@@ -54,14 +47,8 @@
             margin: 30px auto;
         }
 
-        .titulo {
-            margin-bottom: 22px;
-        }
-
-        .titulo h2 {
-            color: #0754a0;
-            margin-bottom: 7px;
-        }
+        .titulo { margin-bottom: 22px; }
+        .titulo h2 { color: #0754a0; margin-bottom: 7px; }
 
         .conteudo {
             display: grid;
@@ -74,7 +61,7 @@
             background: white;
             padding: 25px;
             border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0, 65, 130, .08);
+            box-shadow: 0 5px 20px rgba(0,65,130,.08);
             border: 1px solid #dce8f5;
         }
 
@@ -83,9 +70,7 @@
             margin-bottom: 20px;
         }
 
-        .campo {
-            margin-bottom: 16px;
-        }
+        .campo { margin-bottom: 16px; }
 
         label {
             display: block;
@@ -106,13 +91,9 @@
 
         input:focus, textarea:focus, select:focus {
             border-color: #0878c9;
-            box-shadow: 0 0 0 3px rgba(8, 120, 201, .1);
         }
 
-        textarea {
-            resize: vertical;
-            min-height: 85px;
-        }
+        textarea { resize: vertical; min-height: 85px; }
 
         .linha {
             display: grid;
@@ -133,17 +114,17 @@
             width: 100%;
             background: #0878c9;
             color: white;
-            margin-top: 5px;
-        }
-
-        .btn-principal:hover {
-            background: #0754a0;
         }
 
         .btn-atualizar {
             background: #e5f1ff;
             color: #0754a0;
             margin-bottom: 15px;
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
         }
 
         .mensagem {
@@ -187,14 +168,8 @@
         }
 
         @media(max-width: 750px) {
-            .conteudo {
-                grid-template-columns: 1fr;
-            }
-
-            .linha {
-                grid-template-columns: 1fr;
-                gap: 0;
-            }
+            .conteudo { grid-template-columns: 1fr; }
+            .linha { grid-template-columns: 1fr; gap: 0; }
         }
     </style>
 </head>
@@ -206,7 +181,6 @@
         <h1>🏥 Saúde Integra</h1>
         <p>Sistema de Gestão e Atendimento em Saúde</p>
     </div>
-
     <a class="sair" href="index.html">Sair</a>
 </header>
 
@@ -262,7 +236,7 @@
                     <textarea id="observacao" placeholder="Informações adicionais..."></textarea>
                 </div>
 
-                <button type="submit" class="btn-principal">
+                <button type="submit" class="btn-principal" id="btnSalvar">
                     Salvar triagem
                 </button>
 
@@ -289,6 +263,9 @@
 <script>
     const form = document.getElementById("formTriagem");
     const mensagem = document.getElementById("mensagem");
+    const campoCPF = document.getElementById("cpf");
+    const campoNome = document.getElementById("nome");
+    const btnSalvar = document.getElementById("btnSalvar");
 
     let pacientesNaFila = [];
     let pacienteEncontrado = null;
@@ -311,19 +288,26 @@
             });
 
             if (!resposta.ok) {
-                throw new Error("Não foi possível carregar os pacientes.");
+                throw new Error("Erro HTTP " + resposta.status);
             }
 
-            const dados = await resposta.json();
+            const resultado = await resposta.json();
 
-            pacientesNaFila = dados.filter(p =>
-                String(p.status || "").toLowerCase() === "triagem"
+            const pacientes = Array.isArray(resultado)
+                ? resultado
+                : resultado.data || [];
+
+            pacientesNaFila = pacientes.filter(p =>
+                String(p.status || "").trim().toLowerCase() === "triagem"
             );
 
             lista.innerHTML = "";
 
             if (pacientesNaFila.length === 0) {
-                lista.innerHTML = '<p class="vazio">Nenhum paciente aguardando triagem.</p>';
+                lista.innerHTML =
+                    '<p class="vazio">Nenhum paciente aguardando triagem.</p>';
+                pacienteEncontrado = null;
+                campoNome.value = "";
                 return;
             }
 
@@ -337,60 +321,90 @@
                 const cpf = document.createElement("span");
                 cpf.textContent = "CPF: " + (paciente.cpf || "Não informado");
 
-                div.appendChild(nome);
-                div.appendChild(cpf);
+                div.append(nome, cpf);
                 lista.appendChild(div);
             });
 
+            localizarPaciente();
+
         } catch (erro) {
-            lista.innerHTML = '<p class="vazio">Erro ao carregar a fila. Verifique o servidor.</p>';
+            console.error("Erro ao carregar fila:", erro);
+            lista.innerHTML =
+                '<p class="vazio">Erro ao carregar a fila. Verifique o servidor.</p>';
         }
     }
 
-    document.getElementById("cpf").addEventListener("input", function() {
-        const cpfDigitado = normalizarCPF(this.value);
+    function localizarPaciente() {
+        const cpfDigitado = normalizarCPF(campoCPF.value);
+
+        if (!cpfDigitado) {
+            pacienteEncontrado = null;
+            campoNome.value = "";
+            mensagem.className = "mensagem";
+            return;
+        }
 
         pacienteEncontrado = pacientesNaFila.find(p =>
             normalizarCPF(p.cpf) === cpfDigitado
         ) || null;
 
-        document.getElementById("nome").value =
-            pacienteEncontrado ? pacienteEncontrado.nome : "";
+        campoNome.value = pacienteEncontrado
+            ? pacienteEncontrado.nome || ""
+            : "";
 
-        if (cpfDigitado.length >= 11 && !pacienteEncontrado) {
-            mostrarMensagem("Paciente não encontrado na fila. Confira o CPF.", "erro");
+        if (cpfDigitado.length === 11 && !pacienteEncontrado) {
+            mostrarMensagem(
+                "Paciente não encontrado na fila. Confira o CPF ou atualize a fila.",
+                "erro"
+            );
         } else {
             mensagem.className = "mensagem";
         }
-    });
+    }
+
+    campoCPF.addEventListener("input", localizarPaciente);
 
     form.addEventListener("submit", async function(event) {
         event.preventDefault();
 
-        const cpf = document.getElementById("cpf").value;
-        const paciente = pacientesNaFila.find(p =>
-            normalizarCPF(p.cpf) === normalizarCPF(cpf)
-        );
+        localizarPaciente();
 
-        if (!paciente) {
-            mostrarMensagem("Paciente não encontrado na fila. Atualize a fila e confira o CPF.", "erro");
+        if (!pacienteEncontrado) {
+            mostrarMensagem(
+                "Paciente não encontrado. Atualize a fila e confira o CPF.",
+                "erro"
+            );
             return;
         }
 
-        const temperatura = Number(document.getElementById("temperatura").value);
+        if (!pacienteEncontrado.id) {
+            mostrarMensagem(
+                "O cadastro desse paciente não possui um ID válido. Verifique o cadastro.",
+                "erro"
+            );
+            return;
+        }
 
-        if (!Number.isFinite(temperatura)) {
+        const temperatura = Number(
+            document.getElementById("temperatura").value
+        );
+
+        if (!Number.isFinite(temperatura) ||
+            temperatura < 30 || temperatura > 45) {
             mostrarMensagem("Informe uma temperatura válida.", "erro");
             return;
         }
 
         const dados = {
-            pacienteId: paciente.id,
+            pacienteId: pacienteEncontrado.id,
             sintoma: document.getElementById("sintoma").value.trim(),
             temperatura: temperatura,
             alergia: document.getElementById("alergia").value,
             observacao: document.getElementById("observacao").value.trim()
         };
+
+        btnSalvar.disabled = true;
+        btnSalvar.textContent = "Salvando...";
 
         try {
             const resposta = await fetch("/triagem", {
@@ -403,8 +417,10 @@
 
             const resultado = await resposta.json();
 
-            if (!resposta.ok || !resultado.sucesso) {
-                throw new Error(resultado.mensagem || "Não foi possível salvar a triagem.");
+            if (!resposta.ok || resultado.sucesso === false) {
+                throw new Error(
+                    resultado.mensagem || "Não foi possível salvar a triagem."
+                );
             }
 
             mostrarMensagem("Triagem registrada com sucesso!", "sucesso");
@@ -415,7 +431,12 @@
             await carregarFila();
 
         } catch (erro) {
-            mostrarMensagem(erro.message || "Erro ao salvar a triagem.", "erro");
+            console.error("Erro ao salvar triagem:", erro);
+            mostrarMensagem(erro.message, "erro");
+
+        } finally {
+            btnSalvar.disabled = false;
+            btnSalvar.textContent = "Salvar triagem";
         }
     });
 
